@@ -1,0 +1,35 @@
+workflows:
+  sinav-defteri-testflight:
+    name: Sınav Defteri TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: mobile
+    integrations:
+      app_store_connect: Sinav Defteri
+    environment:
+      node: 22
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: app.sinavdefteri.panel
+    scripts:
+      - name: Web ve iOS kaynaklarını hazırla
+        script: |
+          npm ci
+          npm run sync
+      - name: İmzalama ayarlarını uygula
+        script: xcode-project use-profiles
+      - name: Derleme numarasını ayarla
+        script: |
+          cd ios/App
+          agvtool new-version -all "$PROJECT_BUILD_NUMBER"
+      - name: IPA oluştur
+        script: |
+          xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - mobile/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

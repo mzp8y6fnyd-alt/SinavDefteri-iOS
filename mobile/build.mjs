@@ -1,0 +1,10 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { build } from 'esbuild';
+await mkdir('www', {recursive: true});
+let html = await readFile('../dist/index.html', 'utf8');
+html = html.replace('initial-scale=1', 'initial-scale=1,viewport-fit=cover');
+html = html.replace("emailRedirectTo:location.origin+'/'", "emailRedirectTo:'https://fanciful-jelly-336f18.netlify.app/'");
+html = html.replace("$('backup').onclick=()=>{", "$('backup').onclick=()=>{if(window.exportNativeBackup){window.exportNativeBackup(JSON.stringify(d,null,2));return;}");
+html += '\n<script src="native.js"></script>\n';
+await writeFile('www/index.html', html);
+await build({entryPoints:['bridge.js'], bundle:true, outfile:'www/native.js', format:'iife', target:'safari15'});
