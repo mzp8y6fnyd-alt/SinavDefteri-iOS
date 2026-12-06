@@ -43,6 +43,8 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 .coverage{grid-column:1/-1;color:var(--dim);font-size:14px}.scope{color:var(--dim);font-size:14px;margin:6px 0 16px}.flag{grid-row:1;grid-column:2}
 .lessonSelect{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:650}.lessonSelect select{min-width:0;max-width:100%;flex:1}.lessonBlock{border:1px solid var(--rule);border-radius:12px;margin:16px 0 26px;padding:0 12px;background:var(--paper)}.lessonHeading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:0 -12px;padding:12px;background:var(--wash);color:var(--accent);border-radius:11px 11px 0 0;font:650 17px/1.35 system-ui}.lessonHeading small{font-size:13px;font-weight:500}.lessonBlock:last-child{margin-bottom:8px}#rows{padding-inline:0;background:transparent;border:0}.pickGroup{margin:12px 0;border:1px solid var(--rule);border-radius:10px;min-inline-size:0}.pickGroup legend{color:var(--accent);font-weight:650}
 .examRecord{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:8px 0}.examRecord p{min-width:0;overflow-wrap:anywhere}.examRecord button{flex-shrink:0}.examActions{display:flex;gap:8px;flex-shrink:0}#confirmExamDelete{color:var(--red)}#form{scroll-margin-top:150px}
+.entry{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:14px 0;border-bottom:1px solid var(--rule)}.scoreSubject{grid-column:1/-1;font-size:15px}.entry label,.scoreResult{display:grid;min-width:0;gap:5px}.entry label span,.scoreResult span{font-size:12px;color:var(--dim);white-space:normal;min-height:30px;display:flex;align-items:flex-end;line-height:1.2}.entry input{min-width:0;padding-inline:5px;text-align:center}.scoreResult output{display:grid;place-items:center;min-height:44px;font-weight:650;background:var(--wash);border-radius:9px}.examTotals{display:block;font-size:12px;color:var(--dim);margin-top:6px}
+.stopwatch{margin:18px 0 24px;padding:22px;border-radius:22px;background:var(--wash);border:1px solid var(--rule)}.clockHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.clockHeading h3{font:650 16px/1.4 system-ui;margin:0}.clockHeading>span{font-size:13px;color:var(--dim)}.clockDial{--clock-angle:0deg;width:min(210px,100%);aspect-ratio:1;margin:22px auto;padding:6px;border-radius:50%;background:conic-gradient(var(--accent) var(--clock-angle),var(--rule) 0);transition:background .2s}.clockFace{height:100%;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}.clockCaption{font-size:12px;color:var(--dim)}#clockTime{font:650 36px/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-1px}.clockActions{display:flex;gap:10px;max-width:350px;margin:auto}.clockActions button{flex:1;min-height:48px}.clockActions button:disabled{opacity:.45;cursor:default}.stopwatch.running .clockHeading>span{color:var(--accent);font-weight:650}.stopwatch.running .clockFace{box-shadow:inset 0 0 0 3px var(--wash)}
 </style>
 <header><h1>2027 Sınav Hazırlık Paneli</h1><div class="accountActions"><button id="accountButton">Giriş yap</button><button id="settings">Ayarlar</button></div></header>
 <div id="cloudStatus" role="status" hidden></div><div id="summary"><section id="progressMetrics" aria-label="İlerleme özeti"></section><nav aria-label="Defter bölümleri"><button class="on" aria-current="page" data-tab="0">Konular</button><button data-tab="1">Denemeler</button><button data-tab="2">Zayıflar</button></nav></div><div id="warn" role="status"></div>
@@ -50,7 +52,11 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 <div class="notehead"><h2 id="heading">Konu defterim</h2><button id="filterButton" aria-controls="filters" aria-expanded="false">Ara ve filtrele</button></div>
 <div class="tools" id="filters" hidden><input id="search" type="search" placeholder="Konu veya ders ara" aria-label="Konu veya ders ara"><select id="statusFilter" aria-label="Durum"><option>Tümü</option><option>Tamamlanmayanlar</option><option>Tamamlananlar</option><option>Zayıflar</option></select><select id="sessionFilter" aria-label="Oturum"><option>Tüm oturumlar</option><option>MEB-AGS</option><option>ÖABT</option></select><button id="clear">Temizle</button></div>
 <label class="lessonSelect">Ders<select id="lesson"></select></label><div id="rows"></div></section>
-<section id="exams" hidden><h2>Denemeler</h2><form id="form" class="panel"><h3 id="examFormTitle">Deneme ekle</h3><div class="tools"><input id="date" type="date" required aria-label="Deneme tarihi"><input id="nameField" required placeholder="Deneme adı / yayınevi"><select id="session" aria-label="Deneme oturumu"><option>MEB-AGS</option><option>ÖABT</option></select></div><div class="entry"><b>Ders</b><b>Doğru</b><b>Yanlış</b></div><div id="scores"></div><details><summary>Yanlış yaptığım konuları seç</summary><div id="picks"></div></details><p><b id="live"></b></p><div class="flex"><button id="saveExam" class="primary">Denemeyi kaydet</button><button id="cancelExamEdit" type="button" hidden>Vazgeç</button></div></form><p id="examMessage" role="status"></p><div class="panel"><h3 id="historyTitle"></h3><p id="stats"></p><div id="graph"></div><div id="history"></div></div></section></main>
+<section id="exams" hidden><h2>Denemeler</h2><section class="stopwatch" aria-labelledby="stopwatchTitle">
+<div class="clockHeading"><h3 id="stopwatchTitle">Deneme kronometresi</h3><span id="clockState" role="status">Hazır</span></div>
+<div class="clockDial" id="clockDial"><div class="clockFace"><span class="clockCaption">Geçen süre</span><output id="clockTime" role="timer" aria-live="off" aria-label="Geçen süre">00:00</output></div></div>
+<div class="clockActions"><button type="button" id="clockToggle" class="primary">Başlat</button><button type="button" id="clockReset" disabled>Sıfırla</button></div>
+</section><form id="form" class="panel"><h3 id="examFormTitle">Deneme ekle</h3><div class="tools"><input id="date" type="date" required aria-label="Deneme tarihi"><input id="nameField" required placeholder="Deneme adı / yayınevi"><select id="session" aria-label="Deneme oturumu"><option>MEB-AGS</option><option>ÖABT</option></select></div><div id="scores"></div><details><summary>Yanlış yaptığım konuları seç</summary><div id="picks"></div></details><p><b id="live"></b></p><div class="flex"><button id="saveExam" class="primary">Denemeyi kaydet</button><button id="cancelExamEdit" type="button" hidden>Vazgeç</button></div></form><p id="examMessage" role="status"></p><div class="panel"><h3 id="historyTitle"></h3><p id="stats"></p><div id="graph"></div><div id="history"></div></div></section></main>
 <dialog id="deleteExamBox" aria-labelledby="deleteExamTitle"><h2 id="deleteExamTitle">Denemeyi sil</h2><p id="deleteExamQuestion"></p><div class="flex"><button id="confirmExamDelete" type="button">Denemeyi sil</button><button id="cancelExamDelete" type="button">Vazgeç</button></div></dialog>
 <dialog id="box"><h2>Ayarlar</h2><p><button id="theme">Temayı değiştir</button></p><h3>Kayıt ve yedekleme</h3><div class="flex"><button id="backup">Yedekle (JSON indir)</button><button id="restore">Yedeği yükle</button><input hidden id="file" type="file" accept=".json,application/json"><button id="reset">Sıfırla</button></div><p id="message" role="status"></p><div id="approve" hidden><p id="question"></p><button id="yes">Onayla</button> <button id="no">Vazgeç</button></div><p><button id="closeBox">Kapat</button></p></dialog>
 <dialog id="accountBox" aria-labelledby="accountTitle">
@@ -161,7 +167,7 @@ const T=topicTitles.map((title,i)=>({title,s:Number(i>=49),g:sections.find(([,id
 const order=sections.flatMap(([,ids])=>ids);
 const firstPending=()=>order.find(i=>!done(d.t[i])) ?? -1;
 const names=['MEB-AGS','İlköğretim Matematik ÖABT'], key='sinav-atlasi-2027-v1', fresh=()=>({v:1,t:T.map(()=>({c:[false,false,false],w:false,n:''})),e:[],dark:matchMedia('(prefers-color-scheme:dark)').matches});
-const subjects=s=>sections.slice(s?6:0,s?11:6).map(([name])=>name.split(' · ')[0]==='Ek çalışma'?'Alan eğitimi':name.split(' · ')[0]), valid=d=>d?.v===1&&typeof d.dark==='boolean'&&Array.isArray(d.t)&&d.t.length===80&&d.t.every(x=>typeof x.n==='string'&&typeof x.w==='boolean'&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(a=>typeof a==='boolean'))&&Array.isArray(d.e)&&d.e.every(x=>[0,1].includes(x.s)&&typeof x.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.p)&&(x.p.length===subjects(x.s).length || (x.s===1 && x.p.length===2))&&x.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&n>=0)));
+const subjects=s=>sections.slice(s?6:0,s?11:6).map(([name])=>name.split(' · ')[0]==='Ek çalışma'?'Alan eğitimi':name.split(' · ')[0]), valid=d=>d?.v===1&&typeof d.dark==='boolean'&&Array.isArray(d.t)&&d.t.length===80&&d.t.every(x=>typeof x.n==='string'&&typeof x.w==='boolean'&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(a=>typeof a==='boolean'))&&Array.isArray(d.e)&&d.e.every(x=>[0,1].includes(x.s)&&typeof x.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.p)&&(x.p.length===subjects(x.s).length || (x.s===1 && x.p.length===2))&&x.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&n>=0))&&(x.q===undefined || (Array.isArray(x.q)&&x.q.length===x.p.length&&x.q.every((n,i)=>Number.isSafeInteger(n)&&n>=x.p[i][0]+x.p[i][1]))));
 let d=fresh(),tab=0,pending,editingExamKey=null,editingExamOccurrence=0,pendingExamDelete=null;
 try{let raw=localStorage.getItem(key);if(raw){let data=JSON.parse(raw);if(!valid(data))throw Error();d=data}}catch{$('warn').textContent='Yerel kayıt okunamadı. JSON yedeğinizi yükleyebilirsiniz.'}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), done=x=>x.c.every(Boolean), lower=s=>s.toLocaleLowerCase('tr'), num=n=>n.toLocaleString('tr-TR');
@@ -239,11 +245,44 @@ $('rows').onchange=e=>{if(e.target.dataset.j!==undefined){let a=e.target.closest
 $('rows').onclick=e=>{if(e.target.closest('.flag')){let x=d.t[e.target.closest('article').dataset.i];x.w=!x.w;save();rows()}};
 $('search').oninput=rows;$('statusFilter').onchange=rows;$('sessionFilter').onchange=()=>{lessonOptions();rows()};
 document.querySelector('nav').onclick=e=>{if(!e.target.dataset.tab)return;tab=+e.target.dataset.tab;document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===tab);if(i===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('topics').hidden=tab===1;$('exams').hidden=tab!==1;$('heading').textContent=tab===2?'Zayıf konular':'Konu defterim';$('nextCard').hidden=tab!==0;$('search').value='';$('statusFilter').selectedIndex=$('sessionFilter').selectedIndex=0;lessonOptions();$('lesson').value='';rows();window.scrollTo(0,0)};
-const ses=()=>$('session').selectedIndex,pairs=()=>Array.from($('scores').children,r=>Array.from(r.querySelectorAll('input'),a=>Number(a.value))),net=p=>p.reduce((a,[c,w])=>a+c-w/4,0);
-function fields(labels=subjects(ses())){let s=ses();$('scores').innerHTML=labels.map(l=>'<div class="entry"><span>'+l+'</span>'+['Doğru','Yanlış'].map(v=>'<input type="number" min="0" max="999" step="1" placeholder="0" aria-label="'+l+' '+v+'">').join('')+'</div>').join('');$('picks').innerHTML=sections.filter(([,ids])=>T[ids[0]].s===s).map(([label,ids])=>
+const ses=()=>$('session').selectedIndex,pairs=()=>Array.from($('scores').children,r=>Array.from(r.querySelectorAll('[data-score]'),a=>Number(a.value))),net=p=>p.reduce((a,[c,w])=>a+c-w/4,0);
+const defaultQuestions=s=>s ? [18,12,12,8,0] : [15,15,6,6,30,8];
+const questionCounts=()=>Array.from($('scores').querySelectorAll('[data-questions]'),input=>Number(input.value));
+function fields(labels=subjects(ses())){
+  const s=ses(), counts=s===1 && labels.length===2 ? [40,10] : defaultQuestions(s);
+  $('scores').innerHTML=labels.map((label,i)=>
+    '<div class="entry"><strong class="scoreSubject">'+label+'</strong>'+
+    '<label><span>Soru sayısı</span><input data-questions type="number" inputmode="numeric" min="0" max="1998" step="1" required value="'+counts[i]+'" aria-label="'+label+' Soru sayısı"></label>'+
+    ['Doğru','Yanlış'].map((name,j)=>'<label><span>'+name+'</span><input data-score="'+j+'" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="0" aria-label="'+label+' '+name+'"></label>').join('')+
+    '<div class="scoreResult"><span>Boş</span><output data-blank aria-label="'+label+' Boş">0</output></div>'+
+    '<div class="scoreResult"><span>Net</span><output data-net aria-label="'+label+' Net">0</output></div></div>'
+  ).join('');
+  $('picks').innerHTML=sections.filter(([,ids])=>T[ids[0]].s===s).map(([label,ids])=>
   '<fieldset class="pickGroup"><legend>'+lessonName(label)+'</legend>'+ids.map(i=>'<label class="pick"><input type="checkbox" value="'+i+'">'+T[i].title+'</label>').join('')+'</fieldset>').join('');live();historyView()}
-function live(){$('live').textContent='Toplam net: '+num(net(pairs()))}
-function historyView(){let s=ses(),list=d.e.filter(x=>x.s===s).sort((a,b)=>a.date.localeCompare(b.date)),v=list.map(x=>net(x.p));$('historyTitle').textContent=names[s]+' · Deneme geçmişi';$('stats').textContent=v.length?'Ortalama '+num(v.reduce((a,b)=>a+b,0)/v.length)+' · En yüksek '+num(Math.max(...v))+' · Son 3 trendi '+(v.length<3?'(3 deneme gerekli)':v.at(-3)===v.at(-1)?'→':v.at(-3)<v.at(-1)?'↑':'↓'):'Henüz deneme kaydı yok.';let lo=Math.min(...v,0),hi=Math.max(...v,1),pts=v.map((n,i)=>[15+i*470/Math.max(1,v.length-1),115-(n-lo)*100/(hi-lo)]);$('graph').innerHTML=v.length?'<svg class="chart" role="img" aria-label="Tarihe göre deneme netleri" viewBox="0 0 500 130"><path d="M15 115H485" stroke="#b8cac1"/><polyline fill="none" stroke="#188872" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#188872"><title>'+num(v[i])+' net</title></circle>').join('')+'</svg>':'';$('history').innerHTML=list.reverse().map(x=>'<div class="examRecord"><p><b>'+esc(x.name)+'</b> · '+x.date+' · '+num(net(x.p))+' net</p><div class="examActions"><button type="button" data-edit-exam="'+d.e.indexOf(x)+'" aria-label="'+esc(x.name)+' denemesini düzenle">Düzenle</button><button type="button" data-delete-exam="'+d.e.indexOf(x)+'" aria-label="'+esc(x.name)+' denemesini sil">Sil</button></div></div>').join('')}
+function live(){
+  const scores=pairs(), counts=questionCounts();
+  let validCounts=true;
+  [...$('scores').children].forEach((row,i)=>{
+    const [correct,wrong]=scores[i], totalInput=row.querySelector('[data-questions]');
+    const blank=counts[i]-correct-wrong;
+    const invalid=!Number.isSafeInteger(counts[i]) || blank<0 || totalInput.value==='';
+    totalInput.setCustomValidity(invalid ? 'Soru sayısı, doğru ve yanlış toplamından küçük olamaz.' : '');
+    row.querySelector('[data-blank]').textContent=invalid ? '—' : num(blank);
+    row.querySelector('[data-net]').textContent=num(correct-wrong/4);
+    validCounts=validCounts && !invalid;
+  });
+  const correct=scores.reduce((sum,pair)=>sum+pair[0],0),wrong=scores.reduce((sum,pair)=>sum+pair[1],0);
+  const total=counts.reduce((sum,count)=>sum+count,0);
+  $('live').textContent='Toplam '+num(total)+' soru · '+num(correct)+' doğru · '+num(wrong)+' yanlış · '+
+    (validCounts ? num(total-correct-wrong) : '—')+' boş · '+num(net(scores))+' net';
+}
+function examTotals(exam){
+  const correct=exam.p.reduce((sum,pair)=>sum+pair[0],0),wrong=exam.p.reduce((sum,pair)=>sum+pair[1],0);
+  const total=exam.q ? exam.q.reduce((sum,n)=>sum+n,0) : null;
+  return 'Soru '+(total===null ? '—' : num(total))+' · Doğru '+num(correct)+' · Yanlış '+num(wrong)+
+    ' · Boş '+(total===null ? '—' : num(total-correct-wrong))+' · Net '+num(net(exam.p));
+}
+function historyView(){let s=ses(),list=d.e.filter(x=>x.s===s).sort((a,b)=>a.date.localeCompare(b.date)),v=list.map(x=>net(x.p));$('historyTitle').textContent=names[s]+' · Deneme geçmişi';$('stats').textContent=v.length?'Ortalama '+num(v.reduce((a,b)=>a+b,0)/v.length)+' · En yüksek '+num(Math.max(...v))+' · Son 3 trendi '+(v.length<3?'(3 deneme gerekli)':v.at(-3)===v.at(-1)?'→':v.at(-3)<v.at(-1)?'↑':'↓'):'Henüz deneme kaydı yok.';let lo=Math.min(...v,0),hi=Math.max(...v,1),pts=v.map((n,i)=>[15+i*470/Math.max(1,v.length-1),115-(n-lo)*100/(hi-lo)]);$('graph').innerHTML=v.length?'<svg class="chart" role="img" aria-label="Tarihe göre deneme netleri" viewBox="0 0 500 130"><path d="M15 115H485" stroke="#b8cac1"/><polyline fill="none" stroke="#188872" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#188872"><title>'+num(v[i])+' net</title></circle>').join('')+'</svg>':'';$('history').innerHTML=list.reverse().map(x=>'<div class="examRecord"><p><b>'+esc(x.name)+'</b> · '+x.date+'<small class="examTotals">'+examTotals(x)+'</small></p><div class="examActions"><button type="button" data-edit-exam="'+d.e.indexOf(x)+'" aria-label="'+esc(x.name)+' denemesini düzenle">Düzenle</button><button type="button" data-delete-exam="'+d.e.indexOf(x)+'" aria-label="'+esc(x.name)+' denemesini sil">Sil</button></div></div>').join('')}
 function finishExamEdit() {
   editingExamKey=null;
   $('examFormTitle').textContent='Deneme ekle';
@@ -275,14 +314,15 @@ $('history').onclick=e=>{
   $('nameField').value=exam.name;
   $('date').value=exam.date;
   [...$('scores').children].forEach((row,i)=>{
-    const inputs=row.querySelectorAll('input');
+    const inputs=row.querySelectorAll('[data-score]');
+    row.querySelector('[data-questions]').value=exam.q?.[i] ?? Math.max(Number(row.querySelector('[data-questions]').value),exam.p[i][0]+exam.p[i][1]);
     inputs[0].value=exam.p[i][0];
     inputs[1].value=exam.p[i][1];
   });
   $('examFormTitle').textContent='Denemeyi düzenle';
   $('saveExam').textContent='Değişiklikleri kaydet';
   $('cancelExamEdit').hidden=false;
-  $('examMessage').textContent='';
+  $('examMessage').textContent=exam.q ? '' : 'Bu eski denemede soru sayısı kayıtlı değil. Soru sayılarını kontrol ederek kaydet.';
   live();
   $('form').scrollIntoView({behavior:'smooth',block:'start'});
   $('nameField').focus({preventScroll:true});
@@ -317,6 +357,8 @@ $('scores').oninput=live;
 $('session').onchange=()=>fields();
 $('form').onsubmit=e=>{
   e.preventDefault();
+  live();
+  if(!$('form').reportValidity())return;
   const name=$('nameField').value.trim();
   if(!name){$('nameField').focus();return}
   const matchingIndices=d.e.flatMap((exam,i)=>examKey(exam)===editingExamKey ? [i] : []);
@@ -326,7 +368,7 @@ $('form').onsubmit=e=>{
     return;
   }
   const previous=index<0 ? null : d.e[index];
-  const exam={...previous,id:previous?.id || crypto.randomUUID(),name,date:$('date').value,s:ses(),p:pairs()};
+  const exam={...previous,id:previous?.id || crypto.randomUUID(),name,date:$('date').value,s:ses(),p:pairs(),q:questionCounts()};
   if(index<0)d.e.push(exam);
   else d.e[index]=exam;
   $('picks').querySelectorAll(':checked').forEach(c=>d.t[c.value].w=true);
@@ -422,10 +464,14 @@ function mergeNotebook(base, local, remote) {
         continue;
       }
       const exam={...remoteExam};
-      for(const field of ['name','date','s','p']){
+      for(const field of ['name','date']){
         exam[field]=JSON.stringify(localExam[field])===JSON.stringify(baseExam[field]) ?
           remoteExam[field] : localExam[field];
       }
+      const scoreFields=['s','p','q'];
+      const source=scoreFields.every(field=>JSON.stringify(localExam[field])===JSON.stringify(baseExam[field])) ?
+        remoteExam : localExam;
+      for(const field of scoreFields)exam[field]=source[field];
       merged.e.push(exam);
     }
   }
@@ -435,7 +481,7 @@ function sameNotebook(a, b) {
   return a.dark === b.dark && a.t.every((x,i)=>x.w===b.t[i].w && x.n===b.t[i].n &&
     x.c.every((v,j)=>v===b.t[i].c[j])) && a.e.length===b.e.length &&
     a.e.every((x,i)=>examKey(x)===examKey(b.e[i]) && x.name===b.e[i].name &&
-      x.date===b.e[i].date && x.s===b.e[i].s && JSON.stringify(x.p)===JSON.stringify(b.e[i].p));
+      x.date===b.e[i].date && x.s===b.e[i].s && JSON.stringify(x.p)===JSON.stringify(b.e[i].p) && JSON.stringify(x.q)===JSON.stringify(b.e[i].q));
 }
 function redrawNotebook() {
   summary(); rows(); historyView();
@@ -854,4 +900,54 @@ if (cloudConfig.url && cloudConfig.key) {
   } catch { $('accountMessage').textContent='Bulut bağlantısı kurulamadı.'; }
 }
 
-</script></html>
+</script><script>
+(()=>{
+  const storageKey='sinav-defteri-stopwatch-v1';
+  const toggle=document.getElementById('clockToggle'), reset=document.getElementById('clockReset');
+  let state={elapsed:0,startedAt:null};
+  function load(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(storageKey));
+      if(saved && Number.isFinite(saved.elapsed) && saved.elapsed>=0 &&
+        (saved.startedAt===null || (Number.isFinite(saved.startedAt) && saved.startedAt>=0)))state=saved;
+    }catch{
+      document.getElementById('warn').textContent='Kronometre kaydı okunamadı.';
+    }
+  }
+  function elapsed(){
+    return state.elapsed+(state.startedAt===null ? 0 : Math.max(0,Date.now()-state.startedAt));
+  }
+  function persist(){
+    try{localStorage.setItem(storageKey,JSON.stringify(state))}
+    catch{document.getElementById('warn').textContent='Kronometre bu cihaza kaydedilemedi. Sayfa kapanana kadar çalışmaya devam edecek.'}
+  }
+  function render(){
+    const milliseconds=elapsed(), seconds=Math.floor(milliseconds/1000);
+    const hours=Math.floor(seconds/3600), minutes=Math.floor(seconds/60)%60;
+    const pad=n=>String(n).padStart(2,'0');
+    document.getElementById('clockTime').textContent=(hours ? pad(hours)+':' : '')+pad(minutes)+':'+pad(seconds%60);
+    document.getElementById('clockDial').style.setProperty('--clock-angle',(milliseconds%60000/60000*360)+'deg');
+    const running=state.startedAt!==null;
+    toggle.textContent=running ? 'Duraklat' : (milliseconds>0 ? 'Devam et' : 'Başlat');
+    reset.disabled=milliseconds===0 && !running;
+    document.getElementById('clockState').textContent=running ? 'Çalışıyor' : (milliseconds>0 ? 'Duraklatıldı' : 'Hazır');
+    toggle.closest('.stopwatch').classList.toggle('running',running);
+  }
+  toggle.onclick=()=>{
+    if(state.startedAt===null)state.startedAt=Date.now();
+    else state={elapsed:elapsed(),startedAt:null};
+    persist();render();
+  };
+  reset.onclick=()=>{
+    state={elapsed:0,startedAt:null};
+    persist();render();
+  };
+  load();render();
+  setInterval(render,250);
+  document.addEventListener('visibilitychange',render);
+  window.addEventListener('storage',event=>{
+    if(event.key===storageKey){state={elapsed:0,startedAt:null};load();render()}
+  });
+})();
+</script>
+</html>
