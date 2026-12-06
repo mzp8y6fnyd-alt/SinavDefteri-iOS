@@ -1,6 +1,8 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import { build } from 'esbuild';
 await mkdir('www', {recursive: true});
+await cp('../dist/icons', 'www/icons', {recursive: true});
+await cp('../dist/manifest.webmanifest', 'www/manifest.webmanifest');
 let html = await readFile('../dist/index.html', 'utf8');
 html = html.replace('initial-scale=1', 'initial-scale=1,viewport-fit=cover');
 html = html.replace("emailRedirectTo:location.origin+'/'", "emailRedirectTo:'https://fanciful-jelly-336f18.netlify.app/'");
