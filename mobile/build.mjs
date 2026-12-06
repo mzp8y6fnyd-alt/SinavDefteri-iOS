@@ -5,7 +5,7 @@ await cp('../dist/icons', 'www/icons', {recursive: true});
 await cp('../dist/manifest.webmanifest', 'www/manifest.webmanifest');
 let html = await readFile('../dist/index.html', 'utf8');
 html = html.replace('initial-scale=1', 'initial-scale=1,viewport-fit=cover');
-html = html.replace("emailRedirectTo:location.origin+'/'", "emailRedirectTo:'https://fanciful-jelly-336f18.netlify.app/'");
+html = html.replace("emailRedirectTo:location.origin+'/'", "emailRedirectTo:'https://sinav-defterim-2027.netlify.app/'");
 html = html.replace("$('backup').onclick=()=>{", "$('backup').onclick=()=>{if(window.exportNativeBackup){window.exportNativeBackup(JSON.stringify(d,null,2));return;}");
 html += '\n<script src="native.js"></script>\n';
 await writeFile('www/index.html', html);
