@@ -34,6 +34,7 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 .accountActions{display:flex;align-items:center;gap:6px}.accountActions button{white-space:nowrap}#cloudStatus{width:min(100% - 32px,880px);margin:0 auto 6px;font-size:14px;color:var(--dim)}#accountBox form{display:grid;gap:8px}#accountBox label{display:grid;gap:4px}#accountBox input{width:100%;min-width:0}#accountBox p{overflow-wrap:anywhere}#accountBox{width:min(420px,94vw)}@media(max-width:550px){header{align-items:start}header h1{font-size:22px}.accountActions{gap:3px}.accountActions button{padding-inline:8px}}
 .coverage{grid-column:1/-1;color:var(--dim);font-size:14px}.scope{color:var(--dim);font-size:14px;margin:6px 0 16px}.flag{grid-row:1;grid-column:2}
 .lessonSelect{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:650}.lessonSelect select{min-width:0;max-width:100%;flex:1}.lessonBlock{border:1px solid var(--rule);border-radius:12px;margin:16px 0 26px;padding:0 12px;background:var(--paper)}.lessonHeading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:0 -12px;padding:12px;background:var(--wash);color:var(--accent);border-radius:11px 11px 0 0;font:650 17px/1.35 system-ui}.lessonHeading small{font-size:13px;font-weight:500}.lessonBlock:last-child{margin-bottom:8px}#rows{padding-inline:0;background:transparent;border:0}.pickGroup{margin:12px 0;border:1px solid var(--rule);border-radius:10px;min-inline-size:0}.pickGroup legend{color:var(--accent);font-weight:650}
+.examRecord{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:8px 0}.examRecord p{min-width:0;overflow-wrap:anywhere}.examRecord button{flex-shrink:0}#form{scroll-margin-top:150px}
 </style>
 <header><h1>2027 Sınav Hazırlık Paneli</h1><div class="accountActions"><button id="accountButton">Giriş yap</button><button id="settings">Ayarlar</button></div></header>
 <div id="cloudStatus" role="status" hidden></div><div id="summary"><section id="progressMetrics" aria-label="İlerleme özeti"></section><nav aria-label="Defter bölümleri"><button class="on" aria-current="page" data-tab="0">Konular</button><button data-tab="1">Denemeler</button><button data-tab="2">Zayıflar</button></nav></div><div id="warn" role="status"></div>
@@ -41,7 +42,7 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 <div class="notehead"><h2 id="heading">Konu defterim</h2><button id="filterButton" aria-controls="filters" aria-expanded="false">Ara ve filtrele</button></div>
 <div class="tools" id="filters" hidden><input id="search" type="search" placeholder="Konu veya ders ara" aria-label="Konu veya ders ara"><select id="statusFilter" aria-label="Durum"><option>Tümü</option><option>Tamamlanmayanlar</option><option>Tamamlananlar</option><option>Zayıflar</option></select><select id="sessionFilter" aria-label="Oturum"><option>Tüm oturumlar</option><option>MEB-AGS</option><option>ÖABT</option></select><button id="clear">Temizle</button></div>
 <label class="lessonSelect">Ders<select id="lesson"></select></label><div id="rows"></div></section>
-<section id="exams" hidden><h2>Denemeler</h2><form id="form" class="panel"><h3>Deneme ekle</h3><div class="tools"><input id="date" type="date" required aria-label="Deneme tarihi"><input id="nameField" required placeholder="Deneme adı / yayınevi"><select id="session" aria-label="Deneme oturumu"><option>MEB-AGS</option><option>ÖABT</option></select></div><div class="entry"><b>Ders</b><b>Doğru</b><b>Yanlış</b></div><div id="scores"></div><details><summary>Yanlış yaptığım konuları seç</summary><div id="picks"></div></details><p><b id="live"></b></p><button class="primary">Denemeyi kaydet</button></form><div class="panel"><h3 id="historyTitle"></h3><p id="stats"></p><div id="graph"></div><div id="history"></div></div></section></main>
+<section id="exams" hidden><h2>Denemeler</h2><form id="form" class="panel"><h3 id="examFormTitle">Deneme ekle</h3><div class="tools"><input id="date" type="date" required aria-label="Deneme tarihi"><input id="nameField" required placeholder="Deneme adı / yayınevi"><select id="session" aria-label="Deneme oturumu"><option>MEB-AGS</option><option>ÖABT</option></select></div><div class="entry"><b>Ders</b><b>Doğru</b><b>Yanlış</b></div><div id="scores"></div><details><summary>Yanlış yaptığım konuları seç</summary><div id="picks"></div></details><p><b id="live"></b></p><div class="flex"><button id="saveExam" class="primary">Denemeyi kaydet</button><button id="cancelExamEdit" type="button" hidden>Vazgeç</button></div></form><p id="examMessage" role="status"></p><div class="panel"><h3 id="historyTitle"></h3><p id="stats"></p><div id="graph"></div><div id="history"></div></div></section></main>
 <dialog id="box"><h2>Ayarlar</h2><p><button id="theme">Temayı değiştir</button></p><h3>Kayıt ve yedekleme</h3><div class="flex"><button id="backup">Yedekle (JSON indir)</button><button id="restore">Yedeği yükle</button><input hidden id="file" type="file" accept=".json,application/json"><button id="reset">Sıfırla</button></div><p id="message" role="status"></p><div id="approve" hidden><p id="question"></p><button id="yes">Onayla</button> <button id="no">Vazgeç</button></div><p><button id="closeBox">Kapat</button></p></dialog>
 <dialog id="accountBox" aria-labelledby="accountTitle">
 <h2 id="accountTitle">Defter hesabım</h2>
@@ -152,7 +153,7 @@ const order=sections.flatMap(([,ids])=>ids);
 const firstPending=()=>order.find(i=>!done(d.t[i])) ?? -1;
 const names=['MEB-AGS','İlköğretim Matematik ÖABT'], key='sinav-atlasi-2027-v1', fresh=()=>({v:1,t:T.map(()=>({c:[false,false,false],w:false,n:''})),e:[],dark:matchMedia('(prefers-color-scheme:dark)').matches});
 const subjects=s=>sections.slice(s?6:0,s?11:6).map(([name])=>name.split(' · ')[0]==='Ek çalışma'?'Alan eğitimi':name.split(' · ')[0]), valid=d=>d?.v===1&&typeof d.dark==='boolean'&&Array.isArray(d.t)&&d.t.length===80&&d.t.every(x=>typeof x.n==='string'&&typeof x.w==='boolean'&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(a=>typeof a==='boolean'))&&Array.isArray(d.e)&&d.e.every(x=>[0,1].includes(x.s)&&typeof x.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.p)&&(x.p.length===subjects(x.s).length || (x.s===1 && x.p.length===2))&&x.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&n>=0)));
-let d=fresh(),tab=0,pending;
+let d=fresh(),tab=0,pending,editingExamKey=null,editingExamOccurrence=0;
 try{let raw=localStorage.getItem(key);if(raw){let data=JSON.parse(raw);if(!valid(data))throw Error();d=data}}catch{$('warn').textContent='Yerel kayıt okunamadı. JSON yedeğinizi yükleyebilirsiniz.'}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), done=x=>x.c.every(Boolean), lower=s=>s.toLocaleLowerCase('tr'), num=n=>n.toLocaleString('tr-TR');
 function summary(){
@@ -230,14 +231,72 @@ $('rows').onclick=e=>{if(e.target.closest('.flag')){let x=d.t[e.target.closest('
 $('search').oninput=rows;$('statusFilter').onchange=rows;$('sessionFilter').onchange=()=>{lessonOptions();rows()};
 document.querySelector('nav').onclick=e=>{if(!e.target.dataset.tab)return;tab=+e.target.dataset.tab;document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===tab);if(i===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('topics').hidden=tab===1;$('exams').hidden=tab!==1;$('heading').textContent=tab===2?'Zayıf konular':'Konu defterim';$('nextCard').hidden=tab!==0;$('search').value='';$('statusFilter').selectedIndex=$('sessionFilter').selectedIndex=0;lessonOptions();$('lesson').value='';rows();window.scrollTo(0,0)};
 const ses=()=>$('session').selectedIndex,pairs=()=>Array.from($('scores').children,r=>Array.from(r.querySelectorAll('input'),a=>Number(a.value))),net=p=>p.reduce((a,[c,w])=>a+c-w/4,0);
-function fields(){let s=ses();$('scores').innerHTML=subjects(s).map(l=>'<div class="entry"><span>'+l+'</span>'+['Doğru','Yanlış'].map(v=>'<input type="number" min="0" max="999" step="1" placeholder="0" aria-label="'+l+' '+v+'">').join('')+'</div>').join('');$('picks').innerHTML=sections.filter(([,ids])=>T[ids[0]].s===s).map(([label,ids])=>
+function fields(labels=subjects(ses())){let s=ses();$('scores').innerHTML=labels.map(l=>'<div class="entry"><span>'+l+'</span>'+['Doğru','Yanlış'].map(v=>'<input type="number" min="0" max="999" step="1" placeholder="0" aria-label="'+l+' '+v+'">').join('')+'</div>').join('');$('picks').innerHTML=sections.filter(([,ids])=>T[ids[0]].s===s).map(([label,ids])=>
   '<fieldset class="pickGroup"><legend>'+lessonName(label)+'</legend>'+ids.map(i=>'<label class="pick"><input type="checkbox" value="'+i+'">'+T[i].title+'</label>').join('')+'</fieldset>').join('');live();historyView()}
 function live(){$('live').textContent='Toplam net: '+num(net(pairs()))}
-function historyView(){let s=ses(),list=d.e.filter(x=>x.s===s).sort((a,b)=>a.date.localeCompare(b.date)),v=list.map(x=>net(x.p));$('historyTitle').textContent=names[s]+' · Deneme geçmişi';$('stats').textContent=v.length?'Ortalama '+num(v.reduce((a,b)=>a+b,0)/v.length)+' · En yüksek '+num(Math.max(...v))+' · Son 3 trendi '+(v.length<3?'(3 deneme gerekli)':v.at(-3)===v.at(-1)?'→':v.at(-3)<v.at(-1)?'↑':'↓'):'Henüz deneme kaydı yok.';let lo=Math.min(...v,0),hi=Math.max(...v,1),pts=v.map((n,i)=>[15+i*470/Math.max(1,v.length-1),115-(n-lo)*100/(hi-lo)]);$('graph').innerHTML=v.length?'<svg class="chart" role="img" aria-label="Tarihe göre deneme netleri" viewBox="0 0 500 130"><path d="M15 115H485" stroke="#b8cac1"/><polyline fill="none" stroke="#188872" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#188872"><title>'+num(v[i])+' net</title></circle>').join('')+'</svg>':'';$('history').innerHTML=list.reverse().map(x=>'<p><b>'+esc(x.name)+'</b> · '+x.date+' · '+num(net(x.p))+' net</p>').join('')}
-$('scores').oninput=live;$('session').onchange=fields;$('form').onsubmit=e=>{e.preventDefault();let name=$('nameField').value.trim();if(!name){$('nameField').focus();return}d.e.push({id:crypto.randomUUID(),name,date:$('date').value,s:ses(),p:pairs()});$('picks').querySelectorAll(':checked').forEach(c=>d.t[c.value].w=true);save();$('nameField').value='';fields();rows()};
+function historyView(){let s=ses(),list=d.e.filter(x=>x.s===s).sort((a,b)=>a.date.localeCompare(b.date)),v=list.map(x=>net(x.p));$('historyTitle').textContent=names[s]+' · Deneme geçmişi';$('stats').textContent=v.length?'Ortalama '+num(v.reduce((a,b)=>a+b,0)/v.length)+' · En yüksek '+num(Math.max(...v))+' · Son 3 trendi '+(v.length<3?'(3 deneme gerekli)':v.at(-3)===v.at(-1)?'→':v.at(-3)<v.at(-1)?'↑':'↓'):'Henüz deneme kaydı yok.';let lo=Math.min(...v,0),hi=Math.max(...v,1),pts=v.map((n,i)=>[15+i*470/Math.max(1,v.length-1),115-(n-lo)*100/(hi-lo)]);$('graph').innerHTML=v.length?'<svg class="chart" role="img" aria-label="Tarihe göre deneme netleri" viewBox="0 0 500 130"><path d="M15 115H485" stroke="#b8cac1"/><polyline fill="none" stroke="#188872" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#188872"><title>'+num(v[i])+' net</title></circle>').join('')+'</svg>':'';$('history').innerHTML=list.reverse().map(x=>'<div class="examRecord"><p><b>'+esc(x.name)+'</b> · '+x.date+' · '+num(net(x.p))+' net</p><button type="button" data-edit-exam="'+d.e.indexOf(x)+'" aria-label="'+esc(x.name)+' denemesini düzenle">Düzenle</button></div>').join('')}
+function finishExamEdit() {
+  editingExamKey=null;
+  $('examFormTitle').textContent='Deneme ekle';
+  $('saveExam').textContent='Denemeyi kaydet';
+  $('cancelExamEdit').hidden=true;
+  $('nameField').value='';
+  fields();
+}
+$('history').onclick=e=>{
+  const button=e.target.closest('[data-edit-exam]');
+  if(!button)return;
+  const exam=d.e[Number(button.dataset.editExam)];
+  if(!exam)return;
+  editingExamKey=examKey(exam);
+  editingExamOccurrence=d.e.slice(0,Number(button.dataset.editExam)).filter(x=>examKey(x)===editingExamKey).length;
+  $('session').selectedIndex=exam.s;
+  fields(exam.s===1 && exam.p.length===2 ? ['Alan bilgisi','Alan eğitimi'] : subjects(exam.s));
+  $('nameField').value=exam.name;
+  $('date').value=exam.date;
+  [...$('scores').children].forEach((row,i)=>{
+    const inputs=row.querySelectorAll('input');
+    inputs[0].value=exam.p[i][0];
+    inputs[1].value=exam.p[i][1];
+  });
+  $('examFormTitle').textContent='Denemeyi düzenle';
+  $('saveExam').textContent='Değişiklikleri kaydet';
+  $('cancelExamEdit').hidden=false;
+  $('examMessage').textContent='';
+  live();
+  $('form').scrollIntoView({behavior:'smooth',block:'start'});
+  $('nameField').focus({preventScroll:true});
+};
+$('cancelExamEdit').onclick=()=>{
+  finishExamEdit();
+  $('examMessage').textContent='Düzenlemeden vazgeçildi.';
+};
+$('scores').oninput=live;
+$('session').onchange=()=>fields();
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('nameField').value.trim();
+  if(!name){$('nameField').focus();return}
+  const matchingIndices=d.e.flatMap((exam,i)=>examKey(exam)===editingExamKey ? [i] : []);
+  const index=editingExamKey===null ? -1 : (matchingIndices[editingExamOccurrence] ?? -1);
+  if(editingExamKey!==null && index<0){
+    $('examMessage').textContent='Bu deneme kaydı değişmiş. Güncel listeden yeniden düzenlemeyi aç.';
+    return;
+  }
+  const previous=index<0 ? null : d.e[index];
+  const exam={...previous,id:previous?.id || crypto.randomUUID(),name,date:$('date').value,s:ses(),p:pairs()};
+  if(index<0)d.e.push(exam);
+  else d.e[index]=exam;
+  $('picks').querySelectorAll(':checked').forEach(c=>d.t[c.value].w=true);
+  save();
+  finishExamEdit();
+  rows();
+  $('examMessage').textContent=previous ? 'Deneme güncellendi.' : 'Deneme kaydedildi.';
+};
+
 $('theme').onclick=()=>{d.dark=!d.dark;save();summary()};$('settings').onclick=()=>$('box').showModal();$('closeBox').onclick=()=>$('box').close();$('box').onclose=()=>{$('approve').hidden=true;pending=null;$('message').textContent=''};$('backup').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='sinav-atlasi-2027.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function ask(data,q){pending=data;$('question').textContent=q;$('approve').hidden=false}
-$('reset').onclick=()=>ask(fresh(),'Bu defterdeki bütün kayıtlar sıfırlansın mı? Hesabın açıksa değişiklik diğer cihazlarına da yansır.');$('no').onclick=()=>{$('approve').hidden=true;pending=null};$('yes').onclick=()=>{if(!pending)return;d=pending;save();summary();rows();fields();$('box').close()};$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!valid(data))throw Error();ask(data,'Mevcut kayıtlar seçilen yedekle değiştirilsin mi?')}catch{$('no').click();$('message').textContent='Yedek okunamadı. Geçerli bir panel yedeği seçin.'}e.target.value=''};
+$('reset').onclick=()=>ask(fresh(),'Bu defterdeki bütün kayıtlar sıfırlansın mı? Hesabın açıksa değişiklik diğer cihazlarına da yansır.');$('no').onclick=()=>{$('approve').hidden=true;pending=null};$('yes').onclick=()=>{if(!pending)return;d=pending;finishExamEdit();$('examMessage').textContent='';save();summary();rows();fields();$('box').close()};$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!valid(data))throw Error();ask(data,'Mevcut kayıtlar seçilen yedekle değiştirilsin mi?')}catch{$('no').click();$('message').textContent='Yedek okunamadı. Geçerli bir panel yedeği seçin.'}e.target.value=''};
 let today=new Date();$('date').value=new Date(today-today.getTimezoneOffset()*60000).toISOString().slice(0,10);summary();rows();fields();
 // Public settings are filled in by the site owner's setup file.
 const cloudConfig = {"url":"https://pgwogtaujtjoyeavkfcf.supabase.co","key":"sb_publishable_vt61pmzA36-6v2Ed2r-4HQ_4lU6VnI6"};
@@ -313,7 +372,20 @@ function mergeNotebook(base, local, remote) {
   for (const id of new Set([...theirs.keys(), ...mine.keys()])) {
     const left = mine.get(id) || [], right = theirs.get(id) || [];
     const count = pick(before.get(id)?.length || 0, left.length, right.length);
-    merged.e.push(...(left.length === count ? left : right).slice(0, count));
+    const original=before.get(id) || [];
+    for(let i=0;i<count;i++){
+      const localExam=left[i], remoteExam=right[i], baseExam=original[i];
+      if(!localExam || !remoteExam || !baseExam){
+        merged.e.push(localExam || remoteExam);
+        continue;
+      }
+      const exam={...remoteExam};
+      for(const field of ['name','date','s','p']){
+        exam[field]=JSON.stringify(localExam[field])===JSON.stringify(baseExam[field]) ?
+          remoteExam[field] : localExam[field];
+      }
+      merged.e.push(exam);
+    }
   }
   return merged;
 }
@@ -381,6 +453,8 @@ function hasWork(data) {
 }
 function resetForms() {
   pending = null;
+  finishExamEdit();
+  $('examMessage').textContent='';
   $('approve').hidden = true;
   $('box').close();
   $('nameField').value = '';
