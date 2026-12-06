@@ -45,19 +45,22 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 .examRecord{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:8px 0}.examRecord p{min-width:0;overflow-wrap:anywhere}.examRecord button{flex-shrink:0}.examActions{display:flex;gap:8px;flex-shrink:0}#confirmExamDelete{color:var(--red)}#form{scroll-margin-top:150px}
 .entry{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:14px 0;border-bottom:1px solid var(--rule)}.scoreSubject{grid-column:1/-1;font-size:15px}.entry label,.scoreResult{display:grid;min-width:0;gap:5px}.entry label span,.scoreResult span{font-size:12px;color:var(--dim);white-space:normal;min-height:30px;display:flex;align-items:flex-end;line-height:1.2}.entry input{min-width:0;padding-inline:5px;text-align:center}.scoreResult output{display:grid;place-items:center;min-height:44px;font-weight:650;background:var(--wash);border-radius:9px}.examTotals{display:block;font-size:12px;color:var(--dim);margin-top:6px}
 .stopwatch{margin:18px 0 24px;padding:22px;border-radius:22px;background:var(--wash);border:1px solid var(--rule)}.clockHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.clockHeading h3{font:650 16px/1.4 system-ui;margin:0}.clockHeading>span{font-size:13px;color:var(--dim)}.clockDial{--clock-angle:0deg;width:min(210px,100%);aspect-ratio:1;margin:22px auto;padding:6px;border-radius:50%;background:conic-gradient(var(--accent) var(--clock-angle),var(--rule) 0);transition:background .2s}.clockFace{height:100%;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}.clockCaption{font-size:12px;color:var(--dim)}#clockTime{font:650 36px/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-1px}.clockActions{display:flex;gap:10px;max-width:350px;margin:auto}.clockActions button{flex:1;min-height:48px}.clockActions button:disabled{opacity:.45;cursor:default}.stopwatch.running .clockHeading>span{color:var(--accent);font-weight:650}.stopwatch.running .clockFace{box-shadow:inset 0 0 0 3px var(--wash)}
+.topicTools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.topicDelete{grid-column:1/-1;justify-self:start;color:var(--red);margin-top:8px}#newTopicForm{display:grid;gap:14px;margin-top:18px}#newTopicForm label{display:grid;gap:5px}#newTopicForm input,#newTopicForm select{width:100%;min-width:0}#confirmTopicDelete{color:var(--red)}
 </style>
 <header><h1>2027 Sınav Hazırlık Paneli</h1><div class="accountActions"><button id="accountButton">Giriş yap</button><button id="settings">Ayarlar</button></div></header>
 <div id="cloudStatus" role="status" hidden></div><div id="summary"><section id="progressMetrics" aria-label="İlerleme özeti"></section><nav aria-label="Defter bölümleri"><button class="on" aria-current="page" data-tab="0">Konular</button><button data-tab="1">Denemeler</button><button data-tab="2">Zayıflar</button></nav></div><div id="warn" role="status"></div>
 <main><section id="topics"><div class="hero" id="nextCard"><div><small>Sıradaki konu</small><h2 id="next"></h2><span id="context"></span></div><button id="study" class="primary">Konuya git</button></div>
 <div class="notehead"><h2 id="heading">Konu defterim</h2><button id="filterButton" aria-controls="filters" aria-expanded="false">Ara ve filtrele</button></div>
 <div class="tools" id="filters" hidden><input id="search" type="search" placeholder="Konu veya ders ara" aria-label="Konu veya ders ara"><select id="statusFilter" aria-label="Durum"><option>Tümü</option><option>Tamamlanmayanlar</option><option>Tamamlananlar</option><option>Zayıflar</option></select><select id="sessionFilter" aria-label="Oturum"><option>Tüm oturumlar</option><option>MEB-AGS</option><option>ÖABT</option></select><button id="clear">Temizle</button></div>
-<label class="lessonSelect">Ders<select id="lesson"></select></label><div id="rows"></div></section>
+<label class="lessonSelect">Ders<select id="lesson"></select></label><div class="topicTools"><button id="addTopic">Konu ekle</button><button id="manageTopics" aria-pressed="false">Konuları düzenle</button></div><div id="rows"></div></section>
 <section id="exams" hidden><h2>Denemeler</h2><section class="stopwatch" aria-labelledby="stopwatchTitle">
 <div class="clockHeading"><h3 id="stopwatchTitle">Deneme kronometresi</h3><span id="clockState" role="status">Hazır</span></div>
 <div class="clockDial" id="clockDial"><div class="clockFace"><span class="clockCaption">Geçen süre</span><output id="clockTime" role="timer" aria-live="off" aria-label="Geçen süre">00:00</output></div></div>
 <div class="clockActions"><button type="button" id="clockToggle" class="primary">Başlat</button><button type="button" id="clockReset" disabled>Sıfırla</button></div>
 </section><form id="form" class="panel"><h3 id="examFormTitle">Deneme ekle</h3><div class="tools"><input id="date" type="date" required aria-label="Deneme tarihi"><input id="nameField" required placeholder="Deneme adı / yayınevi"><select id="session" aria-label="Deneme oturumu"><option>MEB-AGS</option><option>ÖABT</option></select></div><div id="scores"></div><details><summary>Yanlış yaptığım konuları seç</summary><div id="picks"></div></details><p><b id="live"></b></p><div class="flex"><button id="saveExam" class="primary">Denemeyi kaydet</button><button id="cancelExamEdit" type="button" hidden>Vazgeç</button></div></form><p id="examMessage" role="status"></p><div class="panel"><h3 id="historyTitle"></h3><p id="stats"></p><div id="graph"></div><div id="history"></div></div></section></main>
-<dialog id="deleteExamBox" aria-labelledby="deleteExamTitle"><h2 id="deleteExamTitle">Denemeyi sil</h2><p id="deleteExamQuestion"></p><div class="flex"><button id="confirmExamDelete" type="button">Denemeyi sil</button><button id="cancelExamDelete" type="button">Vazgeç</button></div></dialog>
+<dialog id="newTopicBox" aria-labelledby="newTopicTitle"><h2 id="newTopicTitle">Konu ekle</h2><form id="newTopicForm"><label>Konu adı<input id="newTopicName" required maxlength="180" autocomplete="off"></label><label>Oturum<select id="newTopicSession"><option>MEB-AGS</option><option>İlköğretim Matematik ÖABT</option></select></label><label>Ders<select id="newTopicLesson"></select></label><div class="flex"><button class="primary">Konuyu ekle</button><button type="button" id="cancelNewTopic">Vazgeç</button></div></form></dialog>
+<dialog id="deleteTopicBox" aria-labelledby="deleteTopicTitle"><h2 id="deleteTopicTitle">Konuyu sil</h2><p id="deleteTopicQuestion"></p><div class="flex"><button id="confirmTopicDelete" type="button">Konuyu sil</button><button id="cancelTopicDelete" type="button">Vazgeç</button></div></dialog>
+<dialog id="deleteExamBox"  aria-labelledby="deleteExamTitle"><h2 id="deleteExamTitle">Denemeyi sil</h2><p id="deleteExamQuestion"></p><div class="flex"><button id="confirmExamDelete" type="button">Denemeyi sil</button><button id="cancelExamDelete" type="button">Vazgeç</button></div></dialog>
 <dialog id="box"><h2>Ayarlar</h2><p><button id="theme">Temayı değiştir</button></p><h3>Kayıt ve yedekleme</h3><div class="flex"><button id="backup">Yedekle (JSON indir)</button><button id="restore">Yedeği yükle</button><input hidden id="file" type="file" accept=".json,application/json"><button id="reset">Sıfırla</button></div><p id="message" role="status"></p><div id="approve" hidden><p id="question"></p><button id="yes">Onayla</button> <button id="no">Vazgeç</button></div><p><button id="closeBox">Kapat</button></p></dialog>
 <dialog id="accountBox" aria-labelledby="accountTitle">
 <h2 id="accountTitle">Defter hesabım</h2>
@@ -164,25 +167,48 @@ const topicTitles=["Sözcükte ve söz öbeklerinde anlam", "Cümlede anlam", "A
 const sections=[["Sözel Yetenek · 15 soru", [0, 1, 2, 3, 4]], ["Sayısal Yetenek · 15 soru", [5, 6, 7, 8, 9, 10, 11, 12]], ["Tarih · 6 soru", [13, 14, 15, 16, 17, 18, 19, 20]], ["Türkiye Coğrafyası · 6 soru", [21, 22, 23, 24, 25, 26]], ["Eğitim Bilimleri ve Türk Millî Eğitim Sistemi · 30 soru", [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]], ["Mevzuat · 8 soru", [41, 42, 43, 44, 45, 46, 47, 48]], ["Analiz · %36", [70, 73, 53, 54, 55, 56, 57, 58]], ["Cebir · %24", [49, 50, 51, 59, 60, 61, 62]], ["Geometri · %24", [63, 64, 74, 65, 52]], ["Uygulamalı Matematik · %16", [67, 68, 77, 76, 79, 66]], ["Ek çalışma · Matematik öğretimi ve pedagoji", [69, 71, 72, 75, 78]]];
 const topicNotes={"69": "Programda yetkinlikler, kazanımlar ve öğrenme alanları. Çalışma önerisi: 2024 çıkmış sorularında “Yetkinlikler” örneğini incele.", "78": "Öğrenci hatalarını yorumlama, kavram yanılgılarını belirleme ve giderme.", "79": "Matematiksel bilginin tarihsel gelişimi, matematiğin doğası ve sınıfta tarihsel örneklerin kullanımı.", "76": "Basit ve bileşik faiz, bugünkü değer ve ödeme planları.", "74": "Öteleme, yansıma, dönme ve simetri.", "77": "Önermeler, niceleyiciler ve çıkarım kuralları.", "73": "Tanım ve değer kümeleri, bileşke, ters fonksiyon ve grafikler.", "70": "Reel sayıların özellikleri, aralıklar ve mutlak değerli eşitsizlikler.", "5": "Temel matematik", "6": "Temel matematik", "7": "Temel matematik", "8": "Temel matematik", "9": "Temel matematik", "10": "Temel matematik", "13": "Osmanlı öncesi Türk devletleri tarihi", "14": "Osmanlı öncesi Türk devletleri tarihi", "21": "Türkiye fiziki coğrafyası", "22": "Türkiye fiziki coğrafyası", "23": "Türkiye fiziki coğrafyası", "24": "Türkiye beşerî ve ekonomik coğrafyası", "25": "Türkiye beşerî ve ekonomik coğrafyası", "26": "Türkiye beşerî ve ekonomik coğrafyası", "59": "Lineer cebir", "60": "Lineer cebir", "61": "Lineer cebir", "62": "Soyut cebir"};
 const T=topicTitles.map((title,i)=>({title,s:Number(i>=49),g:sections.find(([,ids])=>ids.includes(i))[0],note:topicNotes[i]||''}));
-const order=sections.flatMap(([,ids])=>ids);
-const firstPending=()=>order.find(i=>!done(d.t[i])) ?? -1;
+const topicState=id=>T[id] ? d.t[id] : (d.customTopics || []).find(x=>x.id===id);
+function topicInfo(id){
+  if(T[id])return T[id];
+  const topic=topicState(id);
+  return {...topic,s:Number(topic.section>=6),g:sections[topic.section][0],note:''};
+}
+function topicIds(section){
+  return [...sections[section][1].filter(i=>!(d.removedTopics || []).includes(i)),
+    ...(d.customTopics || []).filter(x=>x.section===section && !x.deleted).map(x=>x.id)];
+}
+const activeOrder=()=>sections.flatMap((_,i)=>topicIds(i));
+const firstPending=()=>activeOrder().find(i=>!done(topicState(i))) ?? -1;
+const validTopicState=x=>x && typeof x.n==='string' && typeof x.w==='boolean' &&
+  Array.isArray(x.c) && x.c.length===3 && x.c.every(v=>typeof v==='boolean');
+function validTopicChanges(data){
+  const extras=data.customTopics || [], removed=data.removedTopics || [];
+  return Array.isArray(extras) && Array.isArray(removed) &&
+    removed.every(i=>Number.isInteger(i)&&i>=0&&i<80) &&
+    new Set(extras.map(x=>x?.id)).size===extras.length &&
+    extras.every(x=>validTopicState(x) && typeof x.id==='string' &&
+      /^[0-9a-f-]{36}$/.test(x.id) && typeof x.title==='string' &&
+      x.title.trim().length>0 && x.title.length<=180 && Number.isInteger(x.section) &&
+      x.section>=0 && x.section<sections.length && typeof x.deleted==='boolean');
+}
 const names=['MEB-AGS','İlköğretim Matematik ÖABT'], key='sinav-atlasi-2027-v1', fresh=()=>({v:1,t:T.map(()=>({c:[false,false,false],w:false,n:''})),e:[],dark:matchMedia('(prefers-color-scheme:dark)').matches});
-const subjects=s=>sections.slice(s?6:0,s?11:6).map(([name])=>name.split(' · ')[0]==='Ek çalışma'?'Alan eğitimi':name.split(' · ')[0]), valid=d=>d?.v===1&&typeof d.dark==='boolean'&&Array.isArray(d.t)&&d.t.length===80&&d.t.every(x=>typeof x.n==='string'&&typeof x.w==='boolean'&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(a=>typeof a==='boolean'))&&Array.isArray(d.e)&&d.e.every(x=>[0,1].includes(x.s)&&typeof x.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.p)&&(x.p.length===subjects(x.s).length || (x.s===1 && x.p.length===2))&&x.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&n>=0))&&(x.q===undefined || (Array.isArray(x.q)&&x.q.length===x.p.length&&x.q.every((n,i)=>Number.isSafeInteger(n)&&n>=x.p[i][0]+x.p[i][1]))));
-let d=fresh(),tab=0,pending,editingExamKey=null,editingExamOccurrence=0,pendingExamDelete=null;
+const subjects=s=>sections.slice(s?6:0,s?11:6).map(([name])=>name.split(' · ')[0]==='Ek çalışma'?'Alan eğitimi':name.split(' · ')[0]), valid=d=>validTopicChanges(d || {})&&d?.v===1&&typeof d.dark==='boolean'&&Array.isArray(d.t)&&d.t.length===80&&d.t.every(validTopicState)&&Array.isArray(d.e)&&d.e.every(x=>[0,1].includes(x.s)&&typeof x.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.p)&&(x.p.length===subjects(x.s).length || (x.s===1 && x.p.length===2))&&x.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&n>=0))&&(x.q===undefined || (Array.isArray(x.q)&&x.q.length===x.p.length&&x.q.every((n,i)=>Number.isSafeInteger(n)&&n>=x.p[i][0]+x.p[i][1]))));
+let d=fresh(),tab=0,pending,editingExamKey=null,editingExamOccurrence=0,pendingExamDelete=null,managingTopics=false,pendingTopicDelete=null;
 try{let raw=localStorage.getItem(key);if(raw){let data=JSON.parse(raw);if(!valid(data))throw Error();d=data}}catch{$('warn').textContent='Yerel kayıt okunamadı. JSON yedeğinizi yükleyebilirsiniz.'}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), done=x=>x.c.every(Boolean), lower=s=>s.toLocaleLowerCase('tr'), num=n=>n.toLocaleString('tr-TR');
 function summary(){
   document.body.classList.toggle('dark',d.dark);
   const stages=topics=>topics.reduce((total,x)=>total+x.c.filter(Boolean).length,0);
-  const total=stages(d.t);
-  const metrics=[['Genel',total,240],['1. oturum',stages(d.t.slice(0,49)),147],['2. oturum',stages(d.t.slice(49)),93]];
+  const ids=activeOrder(), states=ids.map(topicState), total=stages(states);
+  const groups=[ids,ids.filter(i=>topicInfo(i).s===0),ids.filter(i=>topicInfo(i).s===1)];
+  const metrics=groups.map((group,i)=>[['Genel','1. oturum','2. oturum'][i],stages(group.map(topicState)),group.length*3]);
   $('progressMetrics').innerHTML='<div class="metrics">'+metrics.map(([label,value,max])=>
-    `<div class="metric"><div><span>${label}</span><b>%${Math.round(value*100/max)}</b></div><progress aria-label="${label}" value="${value}" max="${max}"></progress></div>`
-  ).join('')+`<span class="counts"><b>${d.t.filter(done).length}/80</b> konu · <b>${total}/240</b> aşama</span></div>`;
+    `<div class="metric"><div><span>${label}</span><b>%${(max ? Math.round(value*100/max) : 0)}</b></div><progress aria-label="${label}" value="${value}" max="${max || 1}"></progress></div>`
+  ).join('')+`<span class="counts"><b>${states.filter(done).length}/${ids.length}</b> konu · <b>${total}/${ids.length*3}</b> aşama</span></div>`;
   const i=firstPending();
   $('study').hidden=i<0;
-  $('next').textContent=i<0?'Tüm konuları tamamladın.':T[i].title;
-  $('context').textContent=i<0?'240 / 240 aşama':names[T[i].s]+' · '+T[i].g;
+  $('next').textContent=i<0?(ids.length ? 'Tüm konuları tamamladın.' : 'İlk konunu ekle.'):topicInfo(i).title;
+  $('context').textContent=i<0 ? total+' / '+ids.length*3+' aşama' : names[topicInfo(i).s]+' · '+topicInfo(i).g;
 }
 function clearFilters(){
   $('statusFilter').selectedIndex=$('sessionFilter').selectedIndex=0;lessonOptions();$('lesson').value='';
@@ -226,8 +252,8 @@ function rows(){
     if(selected!=='' && Number(selected)!==index)return;
     const ss=T[ids[0]].s;
     if($('sessionFilter').selectedIndex && $('sessionFilter').selectedIndex!==ss+1)return;
-    const shown=ids.filter(i=>{
-      const x=d.t[i],t=T[i];
+    const shown=topicIds(index).filter(i=>{
+      const x=topicState(i),t=topicInfo(i);
       return (tab!==2 || x.w) && lower(t.title+' '+g+' '+t.note).includes(q) &&
         ![false,done(x),!done(x),!x.w][f];
     });
@@ -239,10 +265,76 @@ function rows(){
     const info=g.startsWith('Ek çalışma')?'Ek çalışma':g.split(' · ')[1];
     out+='<section class="lessonBlock" aria-labelledby="ders-'+index+'"><h3 class="lessonHeading" id="ders-'+index+'">'+lessonName(g)+'<small>'+info+' · '+shown.length+' konu</small></h3>';
     shown.forEach(i=>{
-      const {title,note}=T[i],position=order.indexOf(i),x=d.t[i];
-      out+='<article class="row '+(done(x)?'done':'')+'" data-i="'+i+'"><strong class="topic-title"><span class="num">'+String(position+1).padStart(2,'0')+'</span>'+title+(done(x)?' <span class="badge" aria-label="Tamamlandı">✓</span>':'')+'</strong>'+(note?'<small class="coverage">'+note+'</small>':'')+'<div class="checks">'+['Konu','1. Soru Bankası','2. Soru Bankası'].map((l,j)=>'<label><input type="checkbox" data-j="'+j+'" '+(x.c[j]?'checked':'')+'>'+l+'</label>').join('')+'</div><button class="flag" aria-label="Zayıf konu olarak işaretle" title="Zayıf konu" aria-pressed="'+x.w+'">'+(x.w?'⚑':'⚐')+'</button></article>';});out+='</section>';});$('filterButton').textContent=(q||f||$('sessionFilter').selectedIndex)?'Filtre etkin':'Ara ve filtrele';$('rows').innerHTML=out||'<p class="panel">Bu görünümde konu bulunmuyor.</p>';}
-$('rows').onchange=e=>{if(e.target.dataset.j!==undefined){let a=e.target.closest('article'),i=a.dataset.i,j=e.target.dataset.j;d.t[i].c[j]=e.target.checked;save();summary();rows();document.querySelector('[data-i="'+i+'"] [data-j="'+j+'"]')?.focus({preventScroll:true})}else if($('search').value)rows()};
-$('rows').onclick=e=>{if(e.target.closest('.flag')){let x=d.t[e.target.closest('article').dataset.i];x.w=!x.w;save();rows()}};
+      const {title,note}=topicInfo(i),position=activeOrder().indexOf(i),x=topicState(i);
+      out+='<article class="row '+(done(x)?'done':'')+'" data-i="'+i+'"><strong class="topic-title"><span class="num">'+String(position+1).padStart(2,'0')+'</span>'+esc(title)+(done(x)?' <span class="badge" aria-label="Tamamlandı">✓</span>':'')+'</strong>'+(note?'<small class="coverage">'+note+'</small>':'')+'<div class="checks">'+['Konu','1. Soru Bankası','2. Soru Bankası'].map((l,j)=>'<label><input type="checkbox" data-j="'+j+'" '+(x.c[j]?'checked':'')+'>'+l+'</label>').join('')+'</div><button class="flag" aria-label="Zayıf konu olarak işaretle" title="Zayıf konu" aria-pressed="'+x.w+'">'+(x.w?'⚑':'⚐')+'</button>'+(managingTopics ? '<button type="button" class="topicDelete" data-delete-topic="'+i+'">Konuyu sil</button>' : '')+'</article>';});out+='</section>';});$('filterButton').textContent=(q||f||$('sessionFilter').selectedIndex)?'Filtre etkin':'Ara ve filtrele';$('rows').innerHTML=out||'<p class="panel">Bu görünümde konu bulunmuyor.</p>';}
+$('rows').onchange=e=>{if(e.target.dataset.j!==undefined){let a=e.target.closest('article'),i=a.dataset.i,j=e.target.dataset.j;topicState(i).c[j]=e.target.checked;save();summary();rows();document.querySelector('[data-i="'+i+'"] [data-j="'+j+'"]')?.focus({preventScroll:true})}else if($('search').value)rows()};
+$('rows').onclick=e=>{
+  const deletion=e.target.closest('[data-delete-topic]');
+  if(deletion){
+    pendingTopicDelete=deletion.dataset.deleteTopic;
+    $('deleteTopicQuestion').textContent='“'+topicInfo(pendingTopicDelete).title+'” konusu listenden çıkarılsın mı?';
+    $('deleteTopicBox').showModal();
+    return;
+  }
+  if(e.target.closest('.flag')){
+    const x=topicState(e.target.closest('article').dataset.i);
+    x.w=!x.w;save();rows();
+  }
+};
+$('manageTopics').onclick=()=>{
+  managingTopics=!managingTopics;
+  $('manageTopics').textContent=managingTopics ? 'Düzenlemeyi bitir' : 'Konuları düzenle';
+  $('manageTopics').setAttribute('aria-pressed',String(managingTopics));
+  rows();
+};
+function newTopicLessons(){
+  $('newTopicLesson').innerHTML=sections.map(([label],i)=>
+    Number(i>=6)===$('newTopicSession').selectedIndex ?
+      '<option value="'+i+'">'+lessonName(label)+'</option>' : '').join('');
+}
+$('addTopic').onclick=()=>{
+  $('newTopicName').value='';
+  const selected=$('lesson').value;
+  $('newTopicSession').selectedIndex=selected!=='' ? Number(Number(selected)>=6) :
+    Math.max(0,$('sessionFilter').selectedIndex-1);
+  newTopicLessons();
+  if(selected!=='')$('newTopicLesson').value=selected;
+  $('newTopicBox').showModal();
+  $('newTopicName').focus();
+};
+$('newTopicSession').onchange=newTopicLessons;
+$('cancelNewTopic').onclick=()=>$('newTopicBox').close();
+$('newTopicForm').onsubmit=e=>{
+  e.preventDefault();
+  const title=$('newTopicName').value.trim();
+  if(!title){$('newTopicName').focus();return}
+  const section=Number($('newTopicLesson').value);
+  const topic={id:crypto.randomUUID(),title,section,c:[false,false,false],w:false,n:'',deleted:false};
+  (d.customTopics ||= []).push(topic);
+  save();summary();
+  if(tab!==0)document.querySelector('nav [data-tab="0"]').click();
+  $('search').value='';
+  $('statusFilter').selectedIndex=0;
+  $('sessionFilter').selectedIndex=Number(section>=6)+1;
+  lessonOptions();$('lesson').value=String(section);
+  rows();topicPicks();
+  $('newTopicBox').close();
+  document.querySelector('[data-i="'+topic.id+'"]')?.scrollIntoView({block:'center'});
+};
+$('cancelTopicDelete').onclick=()=>$('deleteTopicBox').close();
+$('deleteTopicBox').onclose=()=>{pendingTopicDelete=null};
+$('confirmTopicDelete').onclick=()=>{
+  if(pendingTopicDelete===null)return;
+  if(T[pendingTopicDelete]){
+    const id=Number(pendingTopicDelete);
+    if(!(d.removedTopics || []).includes(id))(d.removedTopics ||= []).push(id);
+  }else{
+    const topic=topicState(pendingTopicDelete);
+    if(topic)topic.deleted=true;
+  }
+  save();summary();rows();topicPicks();
+  $('deleteTopicBox').close();
+};
 $('search').oninput=rows;$('statusFilter').onchange=rows;$('sessionFilter').onchange=()=>{lessonOptions();rows()};
 document.querySelector('nav').onclick=e=>{if(!e.target.dataset.tab)return;tab=+e.target.dataset.tab;document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===tab);if(i===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('topics').hidden=tab===1;$('exams').hidden=tab!==1;$('heading').textContent=tab===2?'Zayıf konular':'Konu defterim';$('nextCard').hidden=tab!==0;$('search').value='';$('statusFilter').selectedIndex=$('sessionFilter').selectedIndex=0;lessonOptions();$('lesson').value='';rows();window.scrollTo(0,0)};
 const ses=()=>$('session').selectedIndex,pairs=()=>Array.from($('scores').children,r=>Array.from(r.querySelectorAll('[data-score]'),a=>Number(a.value))),net=p=>p.reduce((a,[c,w])=>a+c-w/4,0);
@@ -257,8 +349,19 @@ function fields(labels=subjects(ses())){
     '<div class="scoreResult"><span>Boş</span><output data-blank aria-label="'+label+' Boş">0</output></div>'+
     '<div class="scoreResult"><span>Net</span><output data-net aria-label="'+label+' Net">0</output></div></div>'
   ).join('');
-  $('picks').innerHTML=sections.filter(([,ids])=>T[ids[0]].s===s).map(([label,ids])=>
-  '<fieldset class="pickGroup"><legend>'+lessonName(label)+'</legend>'+ids.map(i=>'<label class="pick"><input type="checkbox" value="'+i+'">'+T[i].title+'</label>').join('')+'</fieldset>').join('');live();historyView()}
+  topicPicks();live();historyView()}
+function topicPicks(){
+  const selected=new Set([...$('picks').querySelectorAll(':checked')].map(x=>x.value));
+  $('picks').innerHTML=sections.map(([label],section)=>{
+    if(Number(section>=6)!==ses())return '';
+    const ids=topicIds(section);
+    if(!ids.length)return '';
+    return '<fieldset class="pickGroup"><legend>'+lessonName(label)+'</legend>'+
+      ids.map(i=>'<label class="pick"><input type="checkbox" value="'+i+'" '+
+        (selected.has(String(i)) ? 'checked' : '')+'>'+esc(topicInfo(i).title)+'</label>').join('')+'</fieldset>';
+  }).join('');
+}
+
 function live(){
   const scores=pairs(), counts=questionCounts();
   let validCounts=true;
@@ -371,7 +474,7 @@ $('form').onsubmit=e=>{
   const exam={...previous,id:previous?.id || crypto.randomUUID(),name,date:$('date').value,s:ses(),p:pairs(),q:questionCounts()};
   if(index<0)d.e.push(exam);
   else d.e[index]=exam;
-  $('picks').querySelectorAll(':checked').forEach(c=>d.t[c.value].w=true);
+  $('picks').querySelectorAll(':checked').forEach(c=>{const topic=topicState(c.value);if(topic)topic.w=true});
   save();
   finishExamEdit();
   rows();
@@ -451,6 +554,22 @@ function mergeNotebook(base, local, remote) {
     return {n: note, w: pick(before.w, mine.w, theirs.w),
       c: mine.c.map((v, j) => pick(before.c[j], v, theirs.c[j]))};
   });
+  const removedBase=new Set(base.removedTopics || []), removedLocal=new Set(local.removedTopics || []),
+    removedRemote=new Set(remote.removedTopics || []);
+  merged.removedTopics=Array.from({length:80},(_,i)=>i).filter(i=>
+    pick(removedBase.has(i),removedLocal.has(i),removedRemote.has(i)));
+  const customBase=new Map((base.customTopics || []).map(x=>[x.id,x]));
+  const customLocal=new Map((local.customTopics || []).map(x=>[x.id,x]));
+  const customRemote=new Map((remote.customTopics || []).map(x=>[x.id,x]));
+  merged.customTopics=[];
+  for(const id of new Set([...customRemote.keys(),...customLocal.keys()])){
+    const mine=customLocal.get(id),theirs=customRemote.get(id),before=customBase.get(id);
+    if(!mine || !theirs || !before){merged.customTopics.push(clone(mine || theirs));continue}
+    const topic={...theirs};
+    for(const field of ['title','section','w','n','deleted'])topic[field]=pick(before[field],mine[field],theirs[field]);
+    topic.c=mine.c.map((value,i)=>pick(before.c[i],value,theirs.c[i]));
+    merged.customTopics.push(topic);
+  }
   const before = examGroups(base.e), mine = examGroups(local.e), theirs = examGroups(remote.e);
   merged.e = [];
   for (const id of new Set([...theirs.keys(), ...mine.keys()])) {
@@ -478,13 +597,14 @@ function mergeNotebook(base, local, remote) {
   return merged;
 }
 function sameNotebook(a, b) {
-  return a.dark === b.dark && a.t.every((x,i)=>x.w===b.t[i].w && x.n===b.t[i].n &&
+  return JSON.stringify(a.removedTopics || [])===JSON.stringify(b.removedTopics || []) &&
+    JSON.stringify(a.customTopics || [])===JSON.stringify(b.customTopics || []) && a.dark === b.dark && a.t.every((x,i)=>x.w===b.t[i].w && x.n===b.t[i].n &&
     x.c.every((v,j)=>v===b.t[i].c[j])) && a.e.length===b.e.length &&
     a.e.every((x,i)=>examKey(x)===examKey(b.e[i]) && x.name===b.e[i].name &&
       x.date===b.e[i].date && x.s===b.e[i].s && JSON.stringify(x.p)===JSON.stringify(b.e[i].p) && JSON.stringify(x.q)===JSON.stringify(b.e[i].q));
 }
 function redrawNotebook() {
-  summary(); rows(); historyView();
+  summary(); rows(); historyView();topicPicks();
 }
 async function sync() {
   const current = account;
@@ -537,10 +657,11 @@ async function sync() {
   }
 }
 function hasWork(data) {
-  return data && (data.e.length || data.t.some(x=>x.w || x.n || x.c.some(Boolean)));
+  return data && ((data.customTopics || []).length || (data.removedTopics || []).length || data.e.length || data.t.some(x=>x.w || x.n || x.c.some(Boolean)));
 }
 function resetForms() {
   pending = null;
+  $('newTopicBox').close();$('deleteTopicBox').close();
   finishExamEdit();
   $('deleteExamBox').close();
   $('examMessage').textContent='';
