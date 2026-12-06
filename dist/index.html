@@ -46,13 +46,14 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 .entry{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:14px 0;border-bottom:1px solid var(--rule)}.scoreSubject{grid-column:1/-1;font-size:15px}.entry label,.scoreResult{display:grid;min-width:0;gap:5px}.entry label span,.scoreResult span{font-size:12px;color:var(--dim);white-space:normal;min-height:30px;display:flex;align-items:flex-end;line-height:1.2}.entry input{min-width:0;padding-inline:5px;text-align:center}.scoreResult output{display:grid;place-items:center;min-height:44px;font-weight:650;background:var(--wash);border-radius:9px}.examTotals{display:block;font-size:12px;color:var(--dim);margin-top:6px}
 .stopwatch{margin:18px 0 24px;padding:22px;border-radius:22px;background:var(--wash);border:1px solid var(--rule)}.clockHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.clockHeading h3{font:650 16px/1.4 system-ui;margin:0}.clockHeading>span{font-size:13px;color:var(--dim)}.clockDial{--clock-angle:0deg;width:min(210px,100%);aspect-ratio:1;margin:22px auto;padding:6px;border-radius:50%;background:conic-gradient(var(--accent) var(--clock-angle),var(--rule) 0);transition:background .2s}.clockFace{height:100%;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}.clockCaption{font-size:12px;color:var(--dim)}#clockTime{font:650 36px/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-1px}.clockActions{display:flex;gap:10px;max-width:350px;margin:auto}.clockActions button{flex:1;min-height:48px}.clockActions button:disabled{opacity:.45;cursor:default}.stopwatch.running .clockHeading>span{color:var(--accent);font-weight:650}.stopwatch.running .clockFace{box-shadow:inset 0 0 0 3px var(--wash)}
 .topicTools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.topicDelete{grid-column:1/-1;justify-self:start;color:var(--red);margin-top:8px}#newTopicForm{display:grid;gap:14px;margin-top:18px}#newTopicForm label{display:grid;gap:5px}#newTopicForm input,#newTopicForm select{width:100%;min-width:0}#confirmTopicDelete{color:var(--red)}
+.distributionNote{margin:16px 0;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;font-size:13px;color:var(--dim);background:var(--paper)}.distributionNote strong{color:var(--ink)}.distributionNote p{margin:7px 0}.distributionSources{display:flex;gap:8px 18px;flex-wrap:wrap}.distributionSources a{color:var(--accent);min-height:44px;display:inline-flex;align-items:center}.topicShare{grid-column:1/-1;justify-self:start;font:500 12px/1.4 system-ui;color:var(--accent);background:var(--wash);padding:5px 8px;margin:9px 0 3px;border-radius:6px}
 </style>
 <header><h1>2027 Sınav Hazırlık Paneli</h1><div class="accountActions"><button id="accountButton">Giriş yap</button><button id="settings">Ayarlar</button></div></header>
 <div id="cloudStatus" role="status" hidden></div><div id="summary"><section id="progressMetrics" aria-label="İlerleme özeti"></section><nav aria-label="Defter bölümleri"><button class="on" aria-current="page" data-tab="0">Konular</button><button data-tab="1">Denemeler</button><button data-tab="2">Zayıflar</button></nav></div><div id="warn" role="status"></div>
 <main><section id="topics"><div class="hero" id="nextCard"><div><small>Sıradaki konu</small><h2 id="next"></h2><span id="context"></span></div><button id="study" class="primary">Konuya git</button></div>
 <div class="notehead"><h2 id="heading">Konu defterim</h2><button id="filterButton" aria-controls="filters" aria-expanded="false">Ara ve filtrele</button></div>
 <div class="tools" id="filters" hidden><input id="search" type="search" placeholder="Konu veya ders ara" aria-label="Konu veya ders ara"><select id="statusFilter" aria-label="Durum"><option>Tümü</option><option>Tamamlanmayanlar</option><option>Tamamlananlar</option><option>Zayıflar</option></select><select id="sessionFilter" aria-label="Oturum"><option>Tüm oturumlar</option><option>MEB-AGS</option><option>ÖABT</option></select><button id="clear">Temizle</button></div>
-<label class="lessonSelect">Ders<select id="lesson"></select></label><div class="topicTools"><button id="addTopic">Konu ekle</button><button id="manageTopics" aria-pressed="false">Konuları düzenle</button></div><div id="rows"></div></section>
+<label class="lessonSelect">Ders<select id="lesson"></select></label><section class="distributionNote" aria-label="Soru dağılımı hakkında"><strong>2026 ÖSYM dağılımı · 2027 hazırlık referansı</strong><p>Derslerde resmî yaklaşık soru sayısı gösterilir. Her konunun çalışma payı, bu sayının dersindeki aktif konulara eşit bölünmesiyle hesaplanır. Konu bazında kesin soru sayısı açıklanmamıştır. Konu silmek kişisel çalışma planını değiştirir.</p><div class="distributionSources"><a href="https://dokuman.osym.gov.tr/pdfdokuman/2026/MEB-AGS/konudagilimi08012026.pdf" target="_blank" rel="noopener">ÖSYM AGS dağılımı</a><a href="https://osym.gov.tr/2026mebags-kilavuz-ve-basvuru-bilgileri" target="_blank" rel="noopener">ÖSYM ÖABT kılavuzu</a></div></section><div class="topicTools"><button id="addTopic">Konu ekle</button><button id="manageTopics" aria-pressed="false">Konuları düzenle</button></div><div id="rows"></div></section>
 <section id="exams" hidden><h2>Denemeler</h2><section class="stopwatch" aria-labelledby="stopwatchTitle">
 <div class="clockHeading"><h3 id="stopwatchTitle">Deneme kronometresi</h3><span id="clockState" role="status">Hazır</span></div>
 <div class="clockDial" id="clockDial"><div class="clockFace"><span class="clockCaption">Geçen süre</span><output id="clockTime" role="timer" aria-live="off" aria-label="Geçen süre">00:00</output></div></div>
@@ -167,6 +168,19 @@ const topicTitles=["Sözcükte ve söz öbeklerinde anlam", "Cümlede anlam", "A
 const sections=[["Sözel Yetenek · 15 soru", [0, 1, 2, 3, 4]], ["Sayısal Yetenek · 15 soru", [5, 6, 7, 8, 9, 10, 11, 12]], ["Tarih · 6 soru", [13, 14, 15, 16, 17, 18, 19, 20]], ["Türkiye Coğrafyası · 6 soru", [21, 22, 23, 24, 25, 26]], ["Eğitim Bilimleri ve Türk Millî Eğitim Sistemi · 30 soru", [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]], ["Mevzuat · 8 soru", [41, 42, 43, 44, 45, 46, 47, 48]], ["Analiz · %36", [70, 73, 53, 54, 55, 56, 57, 58]], ["Cebir · %24", [49, 50, 51, 59, 60, 61, 62]], ["Geometri · %24", [63, 64, 74, 65, 52]], ["Uygulamalı Matematik · %16", [67, 68, 77, 76, 79, 66]], ["Ek çalışma · Matematik öğretimi ve pedagoji", [69, 71, 72, 75, 78]]];
 const topicNotes={"69": "Programda yetkinlikler, kazanımlar ve öğrenme alanları. Çalışma önerisi: 2024 çıkmış sorularında “Yetkinlikler” örneğini incele.", "78": "Öğrenci hatalarını yorumlama, kavram yanılgılarını belirleme ve giderme.", "79": "Matematiksel bilginin tarihsel gelişimi, matematiğin doğası ve sınıfta tarihsel örneklerin kullanımı.", "76": "Basit ve bileşik faiz, bugünkü değer ve ödeme planları.", "74": "Öteleme, yansıma, dönme ve simetri.", "77": "Önermeler, niceleyiciler ve çıkarım kuralları.", "73": "Tanım ve değer kümeleri, bileşke, ters fonksiyon ve grafikler.", "70": "Reel sayıların özellikleri, aralıklar ve mutlak değerli eşitsizlikler.", "5": "Temel matematik", "6": "Temel matematik", "7": "Temel matematik", "8": "Temel matematik", "9": "Temel matematik", "10": "Temel matematik", "13": "Osmanlı öncesi Türk devletleri tarihi", "14": "Osmanlı öncesi Türk devletleri tarihi", "21": "Türkiye fiziki coğrafyası", "22": "Türkiye fiziki coğrafyası", "23": "Türkiye fiziki coğrafyası", "24": "Türkiye beşerî ve ekonomik coğrafyası", "25": "Türkiye beşerî ve ekonomik coğrafyası", "26": "Türkiye beşerî ve ekonomik coğrafyası", "59": "Lineer cebir", "60": "Lineer cebir", "61": "Lineer cebir", "62": "Soyut cebir"};
 const T=topicTitles.map((title,i)=>({title,s:Number(i>=49),g:sections.find(([,ids])=>ids.includes(i))[0],note:topicNotes[i]||''}));
+const examDistribution=[
+  {questions:15,weight:18.75},{questions:15,weight:18.75},
+  {questions:6,weight:7.5},{questions:6,weight:7.5},
+  {questions:30,weight:37.5},{questions:8,weight:10},
+  {questions:18,weight:36},{questions:12,weight:24},
+  {questions:12,weight:24},{questions:8,weight:16},null
+];
+function topicShare(section){
+  const distribution=examDistribution[section], count=topicIds(section).length;
+  if(!distribution)return 'Ek çalışma · ayrı soru sayısı belirtilmemiş';
+  const share=(distribution.questions/Math.max(1,count)).toLocaleString('tr-TR',{maximumFractionDigits:2});
+  return 'Eşit çalışma payı ≈ '+share+' soru';
+}
 const topicState=id=>T[id] ? d.t[id] : (d.customTopics || []).find(x=>x.id===id);
 function topicInfo(id){
   if(T[id])return T[id];
@@ -260,19 +274,21 @@ function rows(){
     if(!shown.length)return;
     if(ss!==s){
       s=ss;
-      out+='<h2>'+(s+1)+'. Oturum · '+names[s]+'</h2><p class="scope">'+(s?'Alan ağırlıkları dört ana başlığa aittir. Alt konular ve pedagoji bölümü çalışma önerileridir.':'2026 dağılımı · 80 soru · 110 dakika')+'</p>';
+      out+='<h2>'+(s+1)+'. Oturum · '+names[s]+'</h2><p class="scope">'+(s?'2026 referansı · 50 soru · 90 dakika. Dört alanın ağırlıkları üzerinden yaklaşık soru sayıları hesaplanmıştır.':'2026 referansı · 80 soru · 110 dakika')+'</p>';
     }
-    const info=g.startsWith('Ek çalışma')?'Ek çalışma':g.split(' · ')[1];
-    out+='<section class="lessonBlock" aria-labelledby="ders-'+index+'"><h3 class="lessonHeading" id="ders-'+index+'">'+lessonName(g)+'<small>'+info+' · '+shown.length+' konu</small></h3>';
+    const distribution=examDistribution[index], count=topicIds(index).length;
+    const info=distribution ? 'ÖSYM ≈ '+distribution.questions+' soru · %'+num(distribution.weight) : 'Ek çalışma';
+    const countLabel=count+' konu'+(shown.length<count ? ' · '+shown.length+' görünüyor' : '');
+    out+='<section class="lessonBlock" aria-labelledby="ders-'+index+'"><h3 class="lessonHeading" id="ders-'+index+'">'+lessonName(g)+'<small>'+info+' · '+countLabel+'</small></h3>';
     shown.forEach(i=>{
       const {title,note}=topicInfo(i),position=activeOrder().indexOf(i),x=topicState(i);
-      out+='<article class="row '+(done(x)?'done':'')+'" data-i="'+i+'"><strong class="topic-title"><span class="num">'+String(position+1).padStart(2,'0')+'</span>'+esc(title)+(done(x)?' <span class="badge" aria-label="Tamamlandı">✓</span>':'')+'</strong>'+(note?'<small class="coverage">'+note+'</small>':'')+'<div class="checks">'+['Konu','1. Soru Bankası','2. Soru Bankası'].map((l,j)=>'<label><input type="checkbox" data-j="'+j+'" '+(x.c[j]?'checked':'')+'>'+l+'</label>').join('')+'</div><button class="flag" aria-label="Zayıf konu olarak işaretle" title="Zayıf konu" aria-pressed="'+x.w+'">'+(x.w?'⚑':'⚐')+'</button>'+(managingTopics ? '<button type="button" class="topicDelete" data-delete-topic="'+i+'">Konuyu sil</button>' : '')+'</article>';});out+='</section>';});$('filterButton').textContent=(q||f||$('sessionFilter').selectedIndex)?'Filtre etkin':'Ara ve filtrele';$('rows').innerHTML=out||'<p class="panel">Bu görünümde konu bulunmuyor.</p>';}
+      out+='<article class="row '+(done(x)?'done':'')+'" data-i="'+i+'"><strong class="topic-title"><span class="num">'+String(position+1).padStart(2,'0')+'</span>'+esc(title)+(done(x)?' <span class="badge" aria-label="Tamamlandı">✓</span>':'')+'</strong>'+(note?'<small class="coverage">'+note+'</small>':'')+'<small class="topicShare" data-share-section="'+index+'">'+topicShare(index)+'</small><div class="checks">'+['Konu','1. Soru Bankası','2. Soru Bankası'].map((l,j)=>'<label><input type="checkbox" data-j="'+j+'" '+(x.c[j]?'checked':'')+'>'+l+'</label>').join('')+'</div><button class="flag" aria-label="Zayıf konu olarak işaretle" title="Zayıf konu" aria-pressed="'+x.w+'">'+(x.w?'⚑':'⚐')+'</button>'+(managingTopics ? '<button type="button" class="topicDelete" data-delete-topic="'+i+'">Konuyu sil</button>' : '')+'</article>';});out+='</section>';});$('filterButton').textContent=(q||f||$('sessionFilter').selectedIndex)?'Filtre etkin':'Ara ve filtrele';$('rows').innerHTML=out||'<p class="panel">Bu görünümde konu bulunmuyor.</p>';}
 $('rows').onchange=e=>{if(e.target.dataset.j!==undefined){let a=e.target.closest('article'),i=a.dataset.i,j=e.target.dataset.j;topicState(i).c[j]=e.target.checked;save();summary();rows();document.querySelector('[data-i="'+i+'"] [data-j="'+j+'"]')?.focus({preventScroll:true})}else if($('search').value)rows()};
 $('rows').onclick=e=>{
   const deletion=e.target.closest('[data-delete-topic]');
   if(deletion){
     pendingTopicDelete=deletion.dataset.deleteTopic;
-    $('deleteTopicQuestion').textContent='“'+topicInfo(pendingTopicDelete).title+'” konusu listenden çıkarılsın mı?';
+    $('deleteTopicQuestion').textContent='“'+topicInfo(pendingTopicDelete).title+'” konusu listenden çıkarılsın mı? Diğer konuların çalışma payı yeniden hesaplanır. ÖSYM kapsamı resmî kılavuza göre belirlenir.';
     $('deleteTopicBox').showModal();
     return;
   }
@@ -338,7 +354,7 @@ $('confirmTopicDelete').onclick=()=>{
 $('search').oninput=rows;$('statusFilter').onchange=rows;$('sessionFilter').onchange=()=>{lessonOptions();rows()};
 document.querySelector('nav').onclick=e=>{if(!e.target.dataset.tab)return;tab=+e.target.dataset.tab;document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===tab);if(i===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('topics').hidden=tab===1;$('exams').hidden=tab!==1;$('heading').textContent=tab===2?'Zayıf konular':'Konu defterim';$('nextCard').hidden=tab!==0;$('search').value='';$('statusFilter').selectedIndex=$('sessionFilter').selectedIndex=0;lessonOptions();$('lesson').value='';rows();window.scrollTo(0,0)};
 const ses=()=>$('session').selectedIndex,pairs=()=>Array.from($('scores').children,r=>Array.from(r.querySelectorAll('[data-score]'),a=>Number(a.value))),net=p=>p.reduce((a,[c,w])=>a+c-w/4,0);
-const defaultQuestions=s=>s ? [18,12,12,8,0] : [15,15,6,6,30,8];
+const defaultQuestions=s=>s ? examDistribution.slice(6,10).map(x=>x.questions).concat(0) : examDistribution.slice(0,6).map(x=>x.questions);
 const questionCounts=()=>Array.from($('scores').querySelectorAll('[data-questions]'),input=>Number(input.value));
 function fields(labels=subjects(ses())){
   const s=ses(), counts=s===1 && labels.length===2 ? [40,10] : defaultQuestions(s);
