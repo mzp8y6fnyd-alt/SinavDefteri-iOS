@@ -89,7 +89,7 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 <small id="nameHelp">3–24 karakter. İngilizce harf, rakam ve alt çizgi kullanabilirsin.</small>
 <label>Şifre<input id="newPassword" type="password" required autocomplete="new-password" minlength="8" maxlength="128" placeholder="En az 8 karakter"></label>
 <label>Şifreyi tekrar yaz<input id="repeatPassword" type="password" required autocomplete="new-password" minlength="8" maxlength="128"></label>
-<button class="primary">Kaydet ve defterimi aç</button></form>
+<button class="primary">Kaydet ve defterimi aç</button><button id="existingAccount" type="button" hidden>Mevcut hesabıma giriş yap</button></form>
 <div id="member" hidden><p id="who"></p><div class="flex"><button id="copyGuest" hidden>Misafir defterimi hesabıma kopyala</button>
 <button id="syncNow">Şimdi eşitle</button><button id="logout">Çıkış yap</button></div></div>
 <p id="accountMessage" role="status"></p><button id="accountClose">Kapat</button></dialog>
@@ -904,17 +904,28 @@ function emailForm(mode) {
   updateCooldown();
 }
 function errorText(err) {
-  if (err.status===429 || err.code==='over_email_send_rate_limit' || err.code==='over_request_rate_limit')
+  const code=err?.code || err?.error_code;
+  if(code==='username_taken' || code==='23505')
+    return 'Bu kullanıcı adı zaten kullanılıyor. Farklı bir ad seçebilir veya mevcut hesabına giriş yapabilirsin.';
+  if(code==='profile_read_failed')return 'Kullanıcı adı kontrolü tamamlanamadı. Biraz sonra tekrar dene.';
+  if(code==='profile_save_failed')return 'Kullanıcı adı kaydedilemedi. Tekrar kaydetmeyi dene.';
+  if(code==='session_missing' || code==='session_expired' || code==='bad_jwt' || code==='refresh_token_not_found')
+    return 'Oturumun sona ermiş. E-postanı yeniden doğrulayarak devam et.';
+  if(code==='local_save_failed')return 'Cihaz kaydı tamamlanamadı. Defterini yedekledikten sonra tekrar dene.';
+  if (err?.status===429 || code==='over_email_send_rate_limit' || code==='over_request_rate_limit')
     return 'Yeni e-posta gönderilmedi. Gönderim sınırına ulaşıldı. Son e-postandaki kodu kullanabilir veya sayaç bitince tekrar deneyebilirsin.';
-  if (err.code==='otp_expired' || err.code==='otp_disabled') return 'Kod geçersiz veya süresi dolmuş. Son e-postandaki kodu kontrol et.';
-  if (err.code==='email_address_not_authorized') return 'E-posta servisi bu adrese gönderime izin vermedi.';
-  if (err.code==='weak_password') return 'Daha güçlü bir şifre seç.';
-  if (err.code==='email_not_confirmed') return 'Önce e-posta adresini doğrula.';
-  if (err.code==='validation_failed' || err.code==='email_address_invalid') return 'Geçerli bir e-posta adresi yaz.';
-  if (err.code==='unexpected_failure' && /email|mail/i.test(err.message || ''))
+  if (code==='otp_expired' || code==='otp_disabled') return 'Kod geçersiz veya süresi dolmuş. Son e-postandaki kodu kontrol et.';
+  if (code==='email_address_not_authorized') return 'E-posta servisi bu adrese gönderime izin vermedi.';
+  if (code==='weak_password') return 'Daha güçlü bir şifre seç.';
+  if (code==='email_not_confirmed') return 'Önce e-posta adresini doğrula.';
+  if (code==='validation_failed' || code==='email_address_invalid') return 'Geçerli bir e-posta adresi yaz.';
+  if (code==='unexpected_failure' && /email|mail/i.test(err?.message || ''))
     return 'E-posta servisine ulaşılamadı. Gönderim ayarı kontrol edilmeli.';
-  return 'İşlem tamamlanamadı. İnternet bağlantını kontrol edip tekrar dene.';
+  if(err instanceof TypeError || /failed to fetch|network|load failed/i.test(err?.message || ''))
+    return 'Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.';
+  return 'İşlem tamamlanamadı. Biraz sonra tekrar dene.';
 }
+
 async function perform(button, work) {
   if (authBusy) return;
   authBusy=true; button.disabled=true;
@@ -924,6 +935,7 @@ async function perform(button, work) {
 }
 function showSetup(name='') {
   showForm('profileForm', name ? 'Yeni şifre seç' : 'Kullanıcı adı ve şifre seç');
+  $('existingAccount').hidden=true;
   $('newName').value=name;
   $('newName').readOnly=Boolean(name);
 }
@@ -1025,25 +1037,61 @@ $('loginForm').onsubmit=e=>{
     $('accountBox').close();
   });
 };
+$('newName').addEventListener('input',()=>{
+  $('existingAccount').hidden=true;
+  $('accountMessage').textContent='';
+});
+$('existingAccount').onclick=()=>{
+  const name=$('newName').value.trim().toLowerCase();
+  perform($('existingAccount'),async()=>{
+    if(account && !persistAccount())throw Object.assign(Error(),{code:'local_save_failed'});
+    const {error}=await client.auth.signOut({scope:'local'});
+    if(error)throw error;
+    changeUser(null);
+    flow={};rememberFlow();
+    showForm('loginForm','Hesabına giriş yap','Mevcut hesabının şifresiyle giriş yap.');
+    $('loginName').value=name;
+    $('loginPassword').focus();
+  });
+};
 $('profileForm').onsubmit=e=>{
   e.preventDefault();
   const name=$('newName').value.trim().toLowerCase();
   const password=$('newPassword').value;
+  if(!/^[a-z0-9_]{3,24}$/.test(name)){
+    $('accountMessage').textContent='Kullanıcı adında 3–24 İngilizce harf, rakam veya alt çizgi kullan.';
+    return;
+  }
   if(password!==$('repeatPassword').value){$('accountMessage').textContent='İki şifre aynı olmalı.';return;}
+  $('existingAccount').hidden=true;
   perform($('profileForm').querySelector('button'),async()=>{
-    const owner=requestedUser;
-    if(!owner || owner!==profileOwner) throw Error();
+    const {data,error}=await client.auth.getSession();
+    if(error)throw error;
+    const user=data.session?.user;
+    if(!user || user.id!==requestedUser)throw Object.assign(Error(),{code:'session_missing'});
+    const owner=user.id;
+    const own=await client.from('defter_profilleri').select('kullanici_adi').eq('sahip',owner).maybeSingle();
+    if(own.error)throw Object.assign(Error(),{code:'profile_read_failed'});
+    if(owner!==requestedUser)return;
+    profileOwner=owner;
+    profileName=own.data?.kullanici_adi || '';
     const auth=await client.auth.updateUser({password});
-    if(auth.error && auth.error.code!=='same_password') throw auth.error;
-    if(owner!==requestedUser) return;
-    if(!profileName) {
+    if(auth.error && (auth.error.code || auth.error.error_code)!=='same_password')throw auth.error;
+    if(owner!==requestedUser)return;
+    if(!profileName){
       const result=await client.from('defter_profilleri').insert({sahip:owner,kullanici_adi:name});
       if(result.error){
-        if(result.error.code==='23505'){
-          await loadProfile({id:owner});
-          if(!profileName){$('accountMessage').textContent='Bu kullanıcı adı alınmış. Başka bir ad seç.';return;}
-        } else throw result.error;
-      } else profileName=name;
+        if(result.error.code!=='23505')throw Object.assign(Error(),{code:'profile_save_failed'});
+        const retry=await client.from('defter_profilleri').select('kullanici_adi').eq('sahip',owner).maybeSingle();
+        if(retry.error)throw Object.assign(Error(),{code:'profile_read_failed'});
+        if(owner!==requestedUser)return;
+        if(!retry.data){
+          $('existingAccount').hidden=false;
+          $('newName').focus();
+          throw Object.assign(Error(),{code:'username_taken'});
+        }
+        profileName=retry.data.kullanici_adi;
+      }else profileName=name;
     }
     recoveryOwner='';
     $('newPassword').value=$('repeatPassword').value='';
@@ -1051,6 +1099,7 @@ $('profileForm').onsubmit=e=>{
     showForm(null,'Defter hesabım','Kullanıcı adın ve şifren hazır.');
   });
 };
+
 if (cloudConfig.url && cloudConfig.key) {
   try {
     client = supabase.createClient(cloudConfig.url,cloudConfig.key);
