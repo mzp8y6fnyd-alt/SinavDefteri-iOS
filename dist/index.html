@@ -47,18 +47,61 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 .stopwatch{margin:18px 0 24px;padding:22px;border-radius:22px;background:var(--wash);border:1px solid var(--rule)}.clockHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.clockHeading h3{font:650 16px/1.4 system-ui;margin:0}.clockHeading>span{font-size:13px;color:var(--dim)}.clockDial{--clock-angle:0deg;width:min(210px,100%);aspect-ratio:1;margin:22px auto;padding:6px;border-radius:50%;background:conic-gradient(var(--accent) var(--clock-angle),var(--rule) 0);transition:background .2s}.clockFace{height:100%;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}.clockCaption{font-size:12px;color:var(--dim)}#clockTime{font:650 36px/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-1px}.clockActions{display:flex;gap:10px;max-width:350px;margin:auto}.clockActions button{flex:1;min-height:48px}.clockActions button:disabled{opacity:.45;cursor:default}.stopwatch.running .clockHeading>span{color:var(--accent);font-weight:650}.stopwatch.running .clockFace{box-shadow:inset 0 0 0 3px var(--wash)}
 .topicTools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.topicDelete{grid-column:1/-1;justify-self:start;color:var(--red);margin-top:8px}#newTopicForm{display:grid;gap:14px;margin-top:18px}#newTopicForm label{display:grid;gap:5px}#newTopicForm input,#newTopicForm select{width:100%;min-width:0}#confirmTopicDelete{color:var(--red)}
 .distributionNote{margin:16px 0;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;font-size:13px;color:var(--dim);background:var(--paper)}.distributionNote strong{color:var(--ink)}.distributionNote p{margin:7px 0}.distributionSources{display:flex;gap:8px 18px;flex-wrap:wrap}.distributionSources a{color:var(--accent);min-height:44px;display:inline-flex;align-items:center}.topicEstimate{grid-column:1/-1;justify-self:start;font:500 12px/1.4 system-ui;color:var(--accent);background:var(--wash);padding:8px;margin:9px 0 3px;border-radius:6px;min-height:44px;display:flex;align-items:center;text-decoration:none}.topicUnknown{grid-column:1/-1;color:var(--dim);font-size:12px;margin-top:8px}
+.companion{margin:18px 0 22px;padding:18px;border:1px solid var(--rule);border-radius:22px;background:linear-gradient(135deg,var(--paper),var(--wash));box-shadow:0 8px 30px #203b3108}
+.companionTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.companionEyebrow{margin:0 0 3px;color:var(--dim);font-size:12px;letter-spacing:.02em}
+.companionTop h2{margin:0;font-size:26px}
+.companionTop>button{font-size:13px;min-width:60px;background:transparent}
+.companionBody{display:grid;grid-template-columns:minmax(90px,35%) minmax(0,1fr);align-items:center;gap:15px;margin:8px 0}
+.companionAvatar{padding:0!important;border:0!important;background:transparent!important;min-width:0;position:relative;aspect-ratio:1;display:grid;place-items:center}
+.companionAvatar img{display:block;width:100%;height:100%;object-fit:contain}
+.companionFallback{font:48px Georgia;color:var(--accent);background:var(--wash);border-radius:50%;width:90px;height:90px;display:grid;place-items:center}
+.companionState{font-size:12px;font-weight:650;color:var(--accent);margin:0 0 7px}
+.companionBubble{font-size:15px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+.companionContent{min-width:0}
+.companionMessageClose{font-size:12px;border:0!important;background:transparent!important;padding:4px 0!important;text-decoration:underline;text-underline-offset:3px;min-height:44px;color:var(--dim)}
+.companionActions{display:flex;gap:8px;flex-wrap:wrap}
+.companionActions button{flex:1;min-width:115px;font-size:14px;min-height:46px}
+.companionOptions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.companionOptions button{font-size:13px;min-height:44px}
+.companionStatus{font-size:13px;color:var(--dim);margin-bottom:0}
+.companion.isWorking .companionState{font-weight:650}
+.companion.isCompact .companionBody,.companion.isCompact .companionActions,.companion.isCompact .companionOptions{display:none}
+.stopwatch .companion{padding:12px;margin:12px 0;background:var(--paper);box-shadow:none}
+.stopwatch .companionTop h2{font-size:22px}
+.stopwatch .companionBody{gap:10px;grid-template-columns:100px minmax(0,1fr)}
+.stopwatch .companionBubble{font-size:14px}
+.stopwatch:has(.companion:not([hidden])) .clockDial{width:170px;margin:16px auto}
+#companionChat{width:min(520px,calc(100vw - 20px));max-width:520px;max-height:calc(100dvh - 32px);padding:18px;overflow:auto}
+.companionChatHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.companionChatHeading h2{font-size:25px}
+.companionChatNote{font-size:13px;color:var(--dim);margin:8px 0 14px}
+.companionChatMessages{height:min(46dvh,400px);min-height:180px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:6px 2px 12px;scrollbar-width:thin}
+.chatMessage{max-width:92%;padding:10px 13px;border-radius:15px;background:var(--wash);align-self:flex-start;overflow-wrap:anywhere}
+.chatMessage.mine{background:var(--accent);color:var(--paper);align-self:flex-end}
+.chatMessage span{font-size:11px;opacity:.75}
+.chatMessage p{margin:4px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.chatWelcome{font-size:15px;color:var(--dim);padding:14px}
+.companionChatForm{display:flex;align-items:flex-end;gap:8px;margin-top:12px}
+.companionChatForm textarea{resize:vertical;min-height:48px;max-height:120px;width:100%;min-width:0;flex:1;border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:10px;font-size:16px}
+.companionChatForm button{min-height:48px;flex-shrink:0}
+#companionChatStatus,#companionChatAllowance{font-size:12px;color:var(--dim);margin:8px 0 0}
+#companionChatError{font-size:13px;color:var(--red);margin:8px 0 0}
+@media(max-width:380px){.companion{padding:14px}.companionBody{gap:10px;grid-template-columns:96px minmax(0,1fr)}.companionTop h2{font-size:24px}.companionBubble{font-size:14px}.stopwatch .companionBody{grid-template-columns:80px minmax(0,1fr)}}
+
 </style>
 <header><h1>2027 Sınav Hazırlık Paneli</h1><div class="accountActions"><button id="accountButton">Giriş yap</button><button id="settings">Ayarlar</button></div></header>
 <div id="cloudStatus" role="status" hidden></div><div id="summary"><section id="progressMetrics" aria-label="İlerleme özeti"></section><nav aria-label="Defter bölümleri"><button class="on" aria-current="page" data-tab="0">Konular</button><button data-tab="1">Denemeler</button><button data-tab="2">Zayıflar</button></nav></div><div id="warn" role="status"></div>
-<main><section id="topics"><div class="hero" id="nextCard"><div><small>Sıradaki konu</small><h2 id="next"></h2><span id="context"></span></div><button id="study" class="primary">Konuya git</button></div>
+<main><section id="topics"><div id="companionTopicMount"><section id="studyCompanion" class="companion" hidden aria-labelledby="companionName"><div class="companionTop"><div><p class="companionEyebrow">Beraber çalışalım</p><h2 id="companionName">Sanal Kadir</h2></div><button id="companionCollapse" type="button" aria-expanded="true">Küçült</button></div><div class="companionBody"><button id="companionAvatar" class="companionAvatar" type="button" aria-label="Sanal Kadir'den kısa bir mesaj göster"><span id="companionFallback" class="companionFallback" aria-hidden="true">K</span><img id="companionImage" alt="Sanal Kadir" hidden></button><div class="companionContent"><p id="companionState" class="companionState"></p><p id="companionBubble" class="companionBubble" aria-live="polite"></p><button id="companionMessageClose" class="companionMessageClose" type="button" hidden>Mesajı kapat</button></div></div><div class="companionActions"><button id="companionStart" class="primary" type="button">Birlikte başlayalım</button><button id="companionOptionsToggle" type="button" aria-controls="companionOptions" aria-expanded="false">Konuşalım</button></div><div id="companionOptions" class="companionOptions" hidden><button id="companionMotivate" type="button">Biraz motive et</button><button id="companionTired" type="button">Yoruldum</button><button id="companionChatOpen" type="button" hidden>Sanal Kadir'le sohbet et</button></div><p id="companionStatus" class="companionStatus" role="status" hidden></p></section></div><div class="hero" id="nextCard"><div><small>Sıradaki konu</small><h2 id="next"></h2><span id="context"></span></div><button id="study" class="primary">Konuya git</button></div>
 <div class="notehead"><h2 id="heading">Konu defterim</h2><button id="filterButton" aria-controls="filters" aria-expanded="false">Ara ve filtrele</button></div>
 <div class="tools" id="filters" hidden><input id="search" type="search" placeholder="Konu veya ders ara" aria-label="Konu veya ders ara"><select id="statusFilter" aria-label="Durum"><option>Tümü</option><option>Tamamlanmayanlar</option><option>Tamamlananlar</option><option>Zayıflar</option></select><select id="sessionFilter" aria-label="Oturum"><option>Tüm oturumlar</option><option>MEB-AGS</option><option>ÖABT</option></select><button id="clear">Temizle</button></div>
 <label class="lessonSelect">Ders<select id="lesson"></select></label><section class="distributionNote" aria-label="Soru dağılımı hakkında"><strong>Ders soru sayıları ve konu tahminleri</strong><p>Ders sayıları ÖSYM'nin 2026 dağılımına dayanır. Konulardaki “Kaynak tahmini” etiketleri hazırlık kaynaklarının beklentileridir. Ortak grup toplamları aynı gruptaki başlıkları birlikte kapsar. Sayılar konu ekleyince veya silince yeniden bölüştürülmez. Kaynaklı sayı bulunamayan konular ayrıca belirtilir.</p><div class="distributionSources"><a href="https://dokuman.osym.gov.tr/pdfdokuman/2026/MEB-AGS/konudagilimi08012026.pdf" target="_blank" rel="noopener">ÖSYM AGS dağılımı</a><a href="https://osym.gov.tr/2026mebags-kilavuz-ve-basvuru-bilgileri" target="_blank" rel="noopener">ÖSYM ÖABT kılavuzu</a><a href="https://www.scribd.com/document/995270717/2026-Ags-E%C4%9Fi-ti-m-Bi-li-mleri-Eli-f-Kur%C5%9Funlu" target="_blank" rel="noopener">Eğitim Bilimleri · 2026 hazırlık notu</a><a href="https://www.scribd.com/document/962418467/oabt-2025-Konu-Dag-%C4%B1l%C4%B1m%C4%B1" target="_blank" rel="noopener">ÖABT · 2025 hazırlık tahmini</a></div></section><div class="topicTools"><button id="addTopic">Konu ekle</button><button id="manageTopics" aria-pressed="false">Konuları düzenle</button></div><div id="rows"></div></section>
 <section id="exams" hidden><h2>Denemeler</h2><section class="stopwatch" aria-labelledby="stopwatchTitle">
 <div class="clockHeading"><h3 id="stopwatchTitle">Deneme kronometresi</h3><span id="clockState" role="status">Hazır</span></div>
-<div class="clockDial" id="clockDial"><div class="clockFace"><span class="clockCaption">Geçen süre</span><output id="clockTime" role="timer" aria-live="off" aria-label="Geçen süre">00:00</output></div></div>
+<div id="companionExamMount"></div><div class="clockDial" id="clockDial"><div class="clockFace"><span class="clockCaption">Geçen süre</span><output id="clockTime" role="timer" aria-live="off" aria-label="Geçen süre">00:00</output></div></div>
 <div class="clockActions"><button type="button" id="clockToggle" class="primary">Başlat</button><button type="button" id="clockReset" disabled>Sıfırla</button></div>
 </section><form id="form" class="panel"><h3 id="examFormTitle">Deneme ekle</h3><div class="tools"><input id="date" type="date" required aria-label="Deneme tarihi"><input id="nameField" required placeholder="Deneme adı / yayınevi"><select id="session" aria-label="Deneme oturumu"><option>MEB-AGS</option><option>ÖABT</option></select></div><div id="scores"></div><details><summary>Yanlış yaptığım konuları seç</summary><div id="picks"></div></details><p><b id="live"></b></p><div class="flex"><button id="saveExam" class="primary">Denemeyi kaydet</button><button id="cancelExamEdit" type="button" hidden>Vazgeç</button></div></form><p id="examMessage" role="status"></p><div class="panel"><h3 id="historyTitle"></h3><p id="stats"></p><div id="graph"></div><div id="history"></div></div></section></main>
+<dialog id="companionChat" aria-labelledby="companionChatTitle"><div class="companionChatHeading"><h2 id="companionChatTitle">Sanal Kadir'le sohbet</h2><button id="companionChatClose" type="button">Kapat</button></div><p class="companionChatNote">Kadir'in üslubundan hazırlanan yapay zekâ destekli ders arkadaşın. Mesajların hesabına kaydedilir.</p><div id="companionChatMessages" class="companionChatMessages" aria-live="polite"></div><p id="companionChatStatus" role="status"></p><p id="companionChatError" role="status"></p><form id="companionChatForm" class="companionChatForm"><textarea id="companionChatInput" required maxlength="1000" rows="2" aria-label="Sanal Kadir'e mesajın" placeholder="Bir şey yaz…"></textarea><button id="companionChatSend" type="submit" class="primary">Gönder</button></form><p id="companionChatAllowance"></p></dialog>
 <dialog id="newTopicBox" aria-labelledby="newTopicTitle"><h2 id="newTopicTitle">Konu ekle</h2><form id="newTopicForm"><label>Konu adı<input id="newTopicName" required maxlength="180" autocomplete="off"></label><label>Oturum<select id="newTopicSession"><option>MEB-AGS</option><option>İlköğretim Matematik ÖABT</option></select></label><label>Ders<select id="newTopicLesson"></select></label><div class="flex"><button class="primary">Konuyu ekle</button><button type="button" id="cancelNewTopic">Vazgeç</button></div></form></dialog>
 <dialog id="deleteTopicBox" aria-labelledby="deleteTopicTitle"><h2 id="deleteTopicTitle">Konuyu sil</h2><p id="deleteTopicQuestion"></p><div class="flex"><button id="confirmTopicDelete" type="button">Konuyu sil</button><button id="cancelTopicDelete" type="button">Vazgeç</button></div></dialog>
 <dialog id="deleteExamBox"  aria-labelledby="deleteExamTitle"><h2 id="deleteExamTitle">Denemeyi sil</h2><p id="deleteExamQuestion"></p><div class="flex"><button id="confirmExamDelete" type="button">Denemeyi sil</button><button id="cancelExamDelete" type="button">Vazgeç</button></div></dialog>
@@ -326,7 +369,17 @@ function rows(){
     shown.forEach(i=>{
       const {title,note}=topicInfo(i),position=activeOrder().indexOf(i),x=topicState(i);
       out+='<article class="row '+(done(x)?'done':'')+'" data-i="'+i+'"><strong class="topic-title"><span class="num">'+String(position+1).padStart(2,'0')+'</span>'+esc(title)+(done(x)?' <span class="badge" aria-label="Tamamlandı">✓</span>':'')+'</strong>'+(note?'<small class="coverage">'+note+'</small>':'')+topicEstimate(i,index)+'<div class="checks">'+['Konu','1. Soru Bankası','2. Soru Bankası'].map((l,j)=>'<label><input type="checkbox" data-j="'+j+'" '+(x.c[j]?'checked':'')+'>'+l+'</label>').join('')+'</div><button class="flag" aria-label="Zayıf konu olarak işaretle" title="Zayıf konu" aria-pressed="'+x.w+'">'+(x.w?'⚑':'⚐')+'</button>'+(managingTopics ? '<button type="button" class="topicDelete" data-delete-topic="'+i+'">Konuyu sil</button>' : '')+'</article>';});out+='</section>';});$('filterButton').textContent=(q||f||$('sessionFilter').selectedIndex)?'Filtre etkin':'Ara ve filtrele';$('rows').innerHTML=out||'<p class="panel">Bu görünümde konu bulunmuyor.</p>';}
-$('rows').onchange=e=>{if(e.target.dataset.j!==undefined){let a=e.target.closest('article'),i=a.dataset.i,j=e.target.dataset.j;topicState(i).c[j]=e.target.checked;save();summary();rows();document.querySelector('[data-i="'+i+'"] [data-j="'+j+'"]')?.focus({preventScroll:true})}else if($('search').value)rows()};
+$('rows').onchange=e=>{
+  if(e.target.dataset.j!==undefined){
+    const row=e.target.closest('article'),id=row.dataset.i,stage=e.target.dataset.j;
+    const topic=topicState(id),wasDone=done(topic);
+    topic.c[stage]=e.target.checked;
+    save();summary();rows();
+    if(!wasDone && done(topic))document.dispatchEvent(new CustomEvent('notebook:topic-complete',{detail:{id,title:topicInfo(id).title}}));
+    document.querySelector('[data-i="'+id+'"] [data-j="'+stage+'"]')?.focus({preventScroll:true});
+  }else if($('search').value)rows();
+};
+
 $('rows').onclick=e=>{
   const deletion=e.target.closest('[data-delete-topic]');
   if(deletion){
@@ -395,7 +448,7 @@ $('confirmTopicDelete').onclick=()=>{
   $('deleteTopicBox').close();
 };
 $('search').oninput=rows;$('statusFilter').onchange=rows;$('sessionFilter').onchange=()=>{lessonOptions();rows()};
-document.querySelector('nav').onclick=e=>{if(!e.target.dataset.tab)return;tab=+e.target.dataset.tab;document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===tab);if(i===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('topics').hidden=tab===1;$('exams').hidden=tab!==1;$('heading').textContent=tab===2?'Zayıf konular':'Konu defterim';$('nextCard').hidden=tab!==0;$('search').value='';$('statusFilter').selectedIndex=$('sessionFilter').selectedIndex=0;lessonOptions();$('lesson').value='';rows();window.scrollTo(0,0)};
+document.querySelector('nav').onclick=e=>{if(!e.target.dataset.tab)return;tab=+e.target.dataset.tab;document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===tab);if(i===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('topics').hidden=tab===1;$('exams').hidden=tab!==1;$('heading').textContent=tab===2?'Zayıf konular':'Konu defterim';$('nextCard').hidden=tab!==0;$('search').value='';$('statusFilter').selectedIndex=$('sessionFilter').selectedIndex=0;lessonOptions();$('lesson').value='';rows();studyCompanion.place();window.scrollTo(0,0)};
 const ses=()=>$('session').selectedIndex,pairs=()=>Array.from($('scores').children,r=>Array.from(r.querySelectorAll('[data-score]'),a=>Number(a.value))),net=p=>p.reduce((a,[c,w])=>a+c-w/4,0);
 const defaultQuestions=s=>s ? examDistribution.slice(6,10).map(x=>x.questions).concat(0) : examDistribution.slice(0,6).map(x=>x.questions);
 const questionCounts=()=>Array.from($('scores').querySelectorAll('[data-questions]'),input=>Number(input.value));
@@ -734,7 +787,9 @@ function resetForms() {
 function changeUser(user) {
   const id = user?.id || '';
   if (requestedUser === id) return;
+  studyCompanion.clear();
   requestedUser = id;
+  window.examClock?.setOwner(id);
   const previous = account;
   clearTimeout(syncTimer);
   releaseTab?.();
@@ -949,6 +1004,7 @@ async function loadProfile(user) {
   }
   profileOwner=id;
   profileName=result.data?.kullanici_adi || '';
+  studyCompanion.identify({id,name:profileName});
   if (!profileName || recoveryOwner===id) {
     showSetup(profileName);
     if(!$('accountBox').open) $('accountBox').showModal();
@@ -1100,6 +1156,306 @@ $('profileForm').onsubmit=e=>{
   });
 };
 
+const studyCompanion=(()=>{
+  const root=$('studyCompanion'), image=$('companionImage');
+  const api='https://sinav-defterim-2027.netlify.app/.netlify/functions/study-companion';
+  let owner='', bundle=null, poseVersion=0, generation=0, currentPose='greeting';
+  let assetURLs=new Map(), assetRequests=new Map(), lastMessages=new Map();
+  let chatTurns=[], chatBusy=false, pendingTurn=null, chatController=null;
+  let compact=false, lastTopic='', greeting='';
+
+  const clock=()=>window.examClock?.getState() || {running:false,elapsed:0};
+  function visible(){
+    return Boolean(bundle && owner && owner===requestedUser && profileOwner===owner && profileName==='berfin9');
+  }
+  function status(message){
+    $('companionStatus').textContent=message;
+    $('companionStatus').hidden=!message;
+  }
+  function place(){
+    if(!visible()){root.hidden=true;return}
+    const mount=tab===1 ? $('companionExamMount') : $('companionTopicMount');
+    if(root.parentElement!==mount)mount.append(root);
+    root.hidden=tab===2;
+  }
+  function clear(){
+    generation++;poseVersion++;
+    owner='';bundle=null;greeting='';lastTopic='';compact=false;
+    root.hidden=true;root.classList.remove('isWorking','isCompact');
+    image.removeAttribute('src');image.hidden=true;
+    $('companionFallback').hidden=false;
+    $('companionBubble').textContent='';
+    $('companionOptions').hidden=true;
+    $('companionOptionsToggle').setAttribute('aria-expanded','false');
+    $('companionMessageClose').hidden=true;
+    $('companionChatOpen').hidden=true;
+    $('companionCollapse').textContent='Küçült';
+    if($('companionChat').open)$('companionChat').close();
+    chatController?.abort();chatController=null;
+    chatTurns=[];pendingTurn=null;chatBusy=false;
+    $('companionChatMessages').replaceChildren();
+    $('companionChatInput').value='';
+    $('companionChatError').textContent='';
+    $('companionChatSend').disabled=false;
+    for(const url of assetURLs.values())URL.revokeObjectURL(url);
+    assetURLs.clear();assetRequests.clear();lastMessages.clear();
+    status('');
+  }
+  function choose(kind){
+    const list=bundle.messages[kind] || [];
+    const available=list.filter(text=>text!==lastMessages.get(kind));
+    const choices=available.length ? available : list;
+    const message=choices[Math.floor(Math.random()*choices.length)] || '';
+    lastMessages.set(kind,message);
+    return message;
+  }
+  async function asset(pose){
+    if(assetURLs.has(pose))return assetURLs.get(pose);
+    if(assetRequests.has(pose))return assetRequests.get(pose);
+    const accountOwner=owner, requestGeneration=generation;
+    const path=bundle.assets[pose];
+    const task=(async()=>{
+      const {data,error}=await client.storage.from('study-companion').download(path);
+      if(error)throw error;
+      if(accountOwner!==owner || generation!==requestGeneration)return null;
+      const url=URL.createObjectURL(data);
+      assetURLs.set(pose,url);
+      return url;
+    })();
+    assetRequests.set(pose,task);
+    try{return await task}
+    finally{if(requestGeneration===generation)assetRequests.delete(pose)}
+  }
+  async function pose(name){
+    if(!visible())return;
+    currentPose=name;
+    const version=++poseVersion;
+    try{
+      const url=await asset(name);
+      if(!url || version!==poseVersion || !visible())return;
+      image.src=url;image.hidden=false;
+      image.alt={greeting:'Sanal Kadir el sallıyor',study:'Sanal Kadir defterinde çalışıyor',
+        break:'Sanal Kadir mola veriyor',celebrate:'Sanal Kadir tamamlanan konuyu kutluyor'}[name];
+      $('companionFallback').hidden=true;
+      status('');
+    }catch{
+      if(version===poseVersion && visible())status('Maskot görseli yüklenemedi. Görsele dokunarak yeniden deneyebilirsin.');
+    }
+  }
+  function actions(){
+    const state=clock();
+    root.classList.toggle('isWorking',state.running);
+    $('companionState').textContent=state.running ? 'Birlikte çalışıyoruz' :
+      (state.elapsed>0 ? 'Kısa bir mola' : 'Hazır olduğunda buradayım');
+    $('companionStart').textContent=state.running ? 'Mola verelim' :
+      (state.elapsed>0 ? 'Devam edelim' : 'Birlikte başlayalım');
+    $('companionChatOpen').hidden=!bundle?.chat?.enabled;
+  }
+  function say(message,name){
+    if(!visible())return;
+    $('companionBubble').textContent=message;
+    $('companionBubble').hidden=!message;
+    $('companionMessageClose').hidden=!message;
+    if(name)pose(name);
+    actions();
+  }
+  function quiet(){
+    $('companionBubble').hidden=true;
+    $('companionMessageClose').hidden=true;
+    $('companionOptions').hidden=true;
+    $('companionOptionsToggle').setAttribute('aria-expanded','false');
+    actions();pose('study');
+  }
+  function validBundle(value,id){
+    if(value?.version!==1 || value.owner!==id || typeof value.displayName!=='string')return false;
+    if(!['greeting','study','break','celebrate'].every(name=>
+      typeof value.assets?.[name]==='string' && value.assets[name].startsWith('berfin9/v1/')))return false;
+    const lists=[...Object.values(value.greetings || {}),...Object.values(value.messages || {})];
+    return ['morning','afternoon','evening'].every(name=>Array.isArray(value.greetings?.[name])) &&
+      ['pause','motivation','tired','celebrate'].every(name=>Array.isArray(value.messages?.[name])) &&
+      lists.every(list=>Array.isArray(list)&&list.length>0&&list.every(text=>typeof text==='string'&&text.length<=300));
+  }
+  async function identify(profile){
+    if(profile.name!=='berfin9' || profile.id!==requestedUser){clear();return}
+    if(owner===profile.id && bundle){place();return}
+    clear();
+    owner=profile.id;
+    const expectedOwner=owner, requestGeneration=generation;
+    try{
+      const {data,error}=await client.storage.from('study-companion').download('berfin9/v1/config.json');
+      if(error)throw error;
+      const value=JSON.parse(await data.text());
+      if(expectedOwner!==owner || requestGeneration!==generation || requestedUser!==owner)return;
+      if(!validBundle(value,owner))throw Error('config');
+      bundle=value;
+      $('companionName').textContent=bundle.displayName;
+      const hour=new Date().getHours();
+      const part=hour>=6 && hour<12 ? 'morning' : (hour>=12 && hour<18 ? 'afternoon' : (hour>=18 && hour<23 ? 'evening' : 'night'));
+      const greetings=bundle.greetings[part] || bundle.greetings.evening;
+      greeting=greetings[Math.floor(Math.random()*greetings.length)];
+      actions();place();
+      if(clock().running)quiet();
+      else say(greeting,clock().elapsed>0 ? 'break' : 'greeting');
+    }catch{
+      if(expectedOwner===owner && requestGeneration===generation){
+        bundle=null;root.hidden=true;
+      }
+    }
+  }
+  function clockChanged(event){
+    if(!visible())return;
+    const reason=event.detail.reason;
+    if(event.detail.running){quiet();return}
+    actions();
+    if(reason==='pause' || reason==='tired'){
+      say(choose(reason==='tired' ? 'tired' : 'pause'),'break');
+    }else if(reason==='reset'){
+      say(greeting,'greeting');
+    }else{
+      pose(event.detail.elapsed>0 ? 'break' : 'greeting');
+    }
+  }
+  $('companionStart').onclick=()=>{
+    if(!visible())return;
+    if(clock().running)window.examClock.pause();
+    else window.examClock.start();
+  };
+  $('companionAvatar').onclick=()=>{
+    if(!visible())return;
+    if(clock().running)say(choose('motivation'),'study');
+    else if(clock().elapsed>0)say(choose('pause'),'break');
+    else say(greeting,'greeting');
+  };
+  $('companionMessageClose').onclick=()=>{
+    $('companionBubble').hidden=true;
+    $('companionMessageClose').hidden=true;
+  };
+  $('companionOptionsToggle').onclick=()=>{
+    $('companionOptions').hidden=!$('companionOptions').hidden;
+    $('companionOptionsToggle').setAttribute('aria-expanded',String(!$('companionOptions').hidden));
+  };
+  $('companionMotivate').onclick=()=>say(choose('motivation'),clock().running ? 'study' : 'greeting');
+  $('companionTired').onclick=()=>{
+    if(!visible())return;
+    if(clock().running)window.examClock.pause('tired');
+    else say(choose('tired'),'break');
+  };
+  $('companionCollapse').onclick=()=>{
+    compact=!compact;
+    root.classList.toggle('isCompact',compact);
+    $('companionCollapse').textContent=compact ? 'Aç' : 'Küçült';
+    $('companionCollapse').setAttribute('aria-expanded',String(!compact));
+  };
+  document.addEventListener('study-clock:state',clockChanged);
+  document.addEventListener('notebook:topic-complete',event=>{
+    if(!visible())return;
+    lastTopic=event.detail.title;
+    if(!clock().running && !$('companionChat').open)say(choose('celebrate'),'celebrate');
+  });
+
+  function chatRender(){
+    const target=$('companionChatMessages');
+    target.replaceChildren();
+    if(!chatTurns.length){
+      const welcome=document.createElement('p');
+      welcome.className='chatWelcome';
+      welcome.textContent='Aşkım, istersen çalışma planını konuşabilir ya da biraz sohbet edebiliriz 🤍';
+      target.append(welcome);
+    }
+    for(const turn of chatTurns){
+      const mine=document.createElement('div');
+      mine.className='chatMessage mine';
+      const mineLabel=document.createElement('span');mineLabel.textContent='Sen';
+      const mineText=document.createElement('p');mineText.textContent=turn.user_text;
+      mine.append(mineLabel,mineText);target.append(mine);
+      if(turn.assistant_text){
+        const answer=document.createElement('div');answer.className='chatMessage companionReply';
+        const label=document.createElement('span');label.textContent='Sanal Kadir';
+        const text=document.createElement('p');text.textContent=turn.assistant_text;
+        answer.append(label,text);target.append(answer);
+      }
+    }
+    target.scrollTop=target.scrollHeight;
+  }
+  async function requestChat(action,body={}){
+    const {data,error}=await client.auth.getSession();
+    if(error || !data.session)throw Error('Oturumun sona ermiş. Yeniden giriş yap.');
+    const response=await fetch(api,{
+      method:'POST',headers:{Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},
+      body:JSON.stringify({action,...body}),signal:chatController?.signal
+    });
+    const payload=await response.json().catch(()=>({}));
+    if(!response.ok)throw Object.assign(Error(payload.message || 'Sohbete ulaşılamadı. Tekrar dene.'),{code:payload.code});
+    return payload;
+  }
+  function allowance(remaining){
+    $('companionChatAllowance').textContent=Number.isInteger(remaining) ?
+      'Bugün '+remaining+' mesaj hakkın kaldı.' : '';
+  }
+  async function openChat(){
+    if(!visible() || !bundle.chat?.enabled)return;
+    const expectedOwner=owner, requestGeneration=generation;
+    $('companionOptions').hidden=true;
+    $('companionOptionsToggle').setAttribute('aria-expanded','false');
+    $('companionChat').showModal();
+    $('companionChatError').textContent='';
+    chatRender();
+    $('companionChatStatus').textContent='Son mesajlar yükleniyor…';
+    try{
+      const payload=await requestChat('history');
+      if(expectedOwner!==owner || requestGeneration!==generation)return;
+      chatTurns=payload.turns || [];chatRender();allowance(payload.remaining);
+      $('companionChatStatus').textContent='';
+      $('companionChatInput').focus();
+    }catch(error){
+      if(expectedOwner===owner && requestGeneration===generation){
+        $('companionChatStatus').textContent='';
+        $('companionChatError').textContent=error.message;
+      }
+    }
+  }
+  $('companionChatOpen').onclick=openChat;
+  $('companionChatClose').onclick=()=>$('companionChat').close();
+  $('companionChatForm').onsubmit=async event=>{
+    event.preventDefault();
+    if(chatBusy || !visible() || !bundle.chat?.enabled)return;
+    const input=$('companionChatInput'), text=input.value.trim();
+    if(!text)return;
+    if(!pendingTurn || pendingTurn.user_text!==text)pendingTurn={id:crypto.randomUUID(),user_text:text,assistant_text:null};
+    const turn=pendingTurn, expectedOwner=owner, requestGeneration=generation;
+    if(!chatTurns.some(item=>item.id===turn.id))chatTurns.push(turn);
+    chatRender();
+    chatBusy=true;
+    chatController=new AbortController();
+    $('companionChatSend').disabled=true;
+    $('companionChatError').textContent='';
+    $('companionChatStatus').textContent='Yanıt hazırlanıyor…';
+    try{
+      const state=clock();
+      const payload=await requestChat('send',{id:turn.id,message:text,context:{
+        running:state.running,minutes:Math.floor(state.elapsed/60000),
+        completed:activeOrder().filter(id=>done(topicState(id))).length,
+        lastTopic:lastTopic.slice(0,180)
+      }});
+      if(expectedOwner!==owner || requestGeneration!==generation)return;
+      const index=chatTurns.findIndex(item=>item.id===turn.id);
+      chatTurns[index]={...turn,assistant_text:payload.reply};
+      pendingTurn=null;input.value='';
+      allowance(payload.remaining);chatRender();
+    }catch(error){
+      if(expectedOwner===owner && requestGeneration===generation && error.name!=='AbortError')
+        $('companionChatError').textContent=error.message;
+    }finally{
+      if(expectedOwner===owner && requestGeneration===generation){
+        chatBusy=false;chatController=null;
+        $('companionChatSend').disabled=false;
+        $('companionChatStatus').textContent='';
+      }
+    }
+  };
+  return {identify,clear,place};
+})();
+
 if (cloudConfig.url && cloudConfig.key) {
   try {
     client = supabase.createClient(cloudConfig.url,cloudConfig.key);
@@ -1131,7 +1487,8 @@ if (cloudConfig.url && cloudConfig.key) {
 
 </script><script>
 (()=>{
-  const storageKey='sinav-defteri-stopwatch-v1';
+  const clockKey='sinav-defteri-stopwatch-v1';
+  let storageKey=clockKey+(requestedUser ? ':'+requestedUser : '');
   const toggle=document.getElementById('clockToggle'), reset=document.getElementById('clockReset');
   let state={elapsed:0,startedAt:null};
   function load(){
@@ -1162,20 +1519,43 @@ if (cloudConfig.url && cloudConfig.key) {
     document.getElementById('clockState').textContent=running ? 'Çalışıyor' : (milliseconds>0 ? 'Duraklatıldı' : 'Hazır');
     toggle.closest('.stopwatch').classList.toggle('running',running);
   }
-  toggle.onclick=()=>{
-    if(state.startedAt===null)state.startedAt=Date.now();
-    else state={elapsed:elapsed(),startedAt:null};
-    persist();render();
-  };
-  reset.onclick=()=>{
+  function notify(reason){
+    document.dispatchEvent(new CustomEvent('study-clock:state',{detail:{
+      reason,running:state.startedAt!==null,elapsed:elapsed()
+    }}));
+  }
+  function start(){
+    if(state.startedAt!==null)return;
+    const reason=state.elapsed>0 ? 'resume' : 'start';
+    state.startedAt=Date.now();
+    persist();render();notify(reason);
+  }
+  function pause(reason='pause'){
+    if(state.startedAt===null)return;
+    state={elapsed:elapsed(),startedAt:null};
+    persist();render();notify(reason);
+  }
+  function resetClock(){
     state={elapsed:0,startedAt:null};
-    persist();render();
-  };
+    persist();render();notify('reset');
+  }
+  function setOwner(id){
+    const nextKey=clockKey+(id ? ':'+id : '');
+    if(nextKey===storageKey)return;
+    storageKey=nextKey;
+    state={elapsed:0,startedAt:null};
+    load();render();notify('restore');
+  }
+  window.examClock={start,pause,reset:resetClock,setOwner,getState:()=>({
+    running:state.startedAt!==null,elapsed:elapsed()
+  })};
+  toggle.onclick=()=>state.startedAt===null ? start() : pause();
+  reset.onclick=resetClock;
   load();render();
   setInterval(render,250);
   document.addEventListener('visibilitychange',render);
   window.addEventListener('storage',event=>{
-    if(event.key===storageKey){state={elapsed:0,startedAt:null};load();render()}
+    if(event.key===storageKey){state={elapsed:0,startedAt:null};load();render();notify('restore')}
   });
 })();
 </script>
