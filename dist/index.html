@@ -90,15 +90,16 @@ nav button.on{background:transparent;color:var(--accent);border-bottom-color:var
 @media(max-width:380px){.companion{padding:14px}.companionBody{gap:10px;grid-template-columns:96px minmax(0,1fr)}.companionTop h2{font-size:24px}.companionBubble{font-size:14px}.stopwatch .companionBody{grid-template-columns:80px minmax(0,1fr)}}
 
 
-#studyCompanion{padding:0;margin:6px 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#studyCompanion{--avatar-size:52px;padding:0;margin:6px 0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #studyCompanion .companionTop,#studyCompanion #companionStart,#studyCompanion #companionMessageClose{display:none}
-#studyCompanion .companionBody{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin:0;align-items:center}
-#studyCompanion .companionAvatar,#studyCompanion .companionFallback{width:52px;height:52px}
+#studyCompanion .companionBody{display:grid;grid-template-columns:var(--avatar-size) minmax(0,1fr);gap:10px;margin:0;align-items:center}
+#studyCompanion .companionAvatar,#studyCompanion .companionFallback{width:var(--avatar-size);height:var(--avatar-size)}
 #studyCompanion .companionState{margin:0}
 #studyCompanion .companionBubble{font-size:14px;text-align:left}
 #studyCompanion .companionActions{justify-content:flex-end}
 #studyCompanion #companionOptionsToggle{flex:none;min-width:0;min-height:44px;padding:0 6px;border:0;background:transparent;font-size:13px;text-decoration:underline}
 #studyCompanion.isWorking:has(#companionOptions[hidden]) .companionActions{display:none}
+@media(min-width:744px) and (min-height:600px){#studyCompanion{--avatar-size:72px}}
 </style>
 <header><h1>2027 Sınav Hazırlık Paneli</h1><div class="accountActions"><button id="accountButton">Giriş yap</button><button id="settings">Ayarlar</button></div></header>
 <div id="cloudStatus" role="status" hidden></div><div id="summary"><section id="progressMetrics" aria-label="İlerleme özeti"></section><nav aria-label="Defter bölümleri"><button class="on" aria-current="page" data-tab="0">Konular</button><button data-tab="1">Denemeler</button><button data-tab="2">Zayıflar</button></nav></div><div id="warn" role="status"></div>
